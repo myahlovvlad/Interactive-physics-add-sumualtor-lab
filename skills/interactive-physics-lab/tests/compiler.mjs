@@ -1,0 +1,26 @@
+import {compileProject,cloneIR,frameState,renderVideoFrame,videoSrt,buildProductHtml} from "../runtime/compiler.mjs";
+import {readFileSync} from "node:fs";const read=p=>JSON.parse(readFileSync(new URL("../"+p,import.meta.url),"utf8"));const example=read("examples/electrothermal.project.json"),policy=read("registry/orchestration.json"),models=read("registry/models.json"),catalog=read("registry/catalog.json");
+function testCompiler(){const results=[],t=(name,fn)=>{try{if(!fn())throw Error("assertion");results.push({name,ok:true});}catch(e){results.push({name,ok:false,error:String(e)});}},bad=fn=>{try{fn();return false;}catch{return true;}},compile=p=>compileProject(p,policy,models,catalog),mut=fn=>{const p=cloneIR(example);fn(p);return p;},c=compile(example);
+t("nine IRs compile",()=>c.rows.length===9&&c.frameCount===192);
+t("three numeric checks pass",()=>c.validation.numericPassed&&c.validation.checks.filter(x=>x.status==="pass").length===3);
+t("manual gate pending",()=>!c.releaseReady&&!c.validation.passed&&c.validation.pendingManual===1);
+t("missing IR rejected",()=>bad(()=>compile(mut(p=>delete p.video))));
+t("missing context rejected",()=>bad(()=>compile(mut(p=>delete p.context.values.conditions))));
+t("unselected model rejected",()=>bad(()=>compile(mut(p=>p.context.capabilities=["temperature"]))));
+t("invalid UI port",()=>bad(()=>compile(mut(p=>p.ui.plot.output=["tank","unknown"]))));
+t("invalid sweep unit",()=>bad(()=>compile(mut(p=>p.experiment.unit="W"))));
+t("unordered sweep",()=>bad(()=>compile(mut(p=>p.experiment.values=[0,2,1]))));
+t("uncovered requirement",()=>bad(()=>compile(mut(p=>p.validation.checks.pop()))));
+t("invalid learning link",()=>bad(()=>compile(mut(p=>p.learning.tasks[0].requirement="R99"))));
+t("numeric failure gates both outputs",()=>{const p=mut(p=>p.validation.checks[0].expected=99),b=compile(p);return !b.validation.numericPassed&&bad(()=>buildProductHtml(p,b))&&bad(()=>renderVideoFrame(p,b,0));});
+t("timeline dataset",()=>{const p=mut(p=>{p.experiment={version:1,kind:"timeline",config:{dt:10,steps:9,clocks:["tank"],feedback:[{from:["tank","T"],to:["tank","T"]}]}};p.validation.checks[1].expected=293.15+24*(1-Math.exp(-50/418));});return compile(p).validation.numericPassed;});
+t("shot endpoints",()=>frameState(example,c,0).index===0&&frameState(example,c,143).index===8&&frameState(example,c,191).index===4);
+t("frame bounds",()=>bad(()=>frameState(example,c,192)));
+t("bad shot sample",()=>bad(()=>compile(mut(p=>p.video.shots[0].samples=[0,99]))));
+t("frame budget",()=>bad(()=>compile(mut(p=>p.video.shots[0].frames=2000))));
+t("192 repeatable SVG frames",()=>Array.from({length:c.frameCount},(_,i)=>renderVideoFrame(example,c,i)).every((s,i)=>s.startsWith("<svg")&&!/NaN|Infinity/.test(s)&&s===renderVideoFrame(example,c,i)));
+t("SRT timing",()=>videoSrt(example).includes("00:00:06,000 --> 00:00:08,000"));
+t("same renderer for HTML and video",()=>buildProductHtml(example,c).includes("Independent sweep")&&renderVideoFrame(example,c,0).includes("Independent sweep"));
+t("script injection escaped",()=>{const p=mut(p=>p.title="</script><script>alert(1)</script>"),h=buildProductHtml(p,compile(p));return !h.includes("</script><script>alert(1)")&&h.includes("&lt;/script&gt;");});
+t("determinism and immutability",()=>{const a=JSON.stringify(example);return JSON.stringify(compile(example))===JSON.stringify(c)&&JSON.stringify(example)===a;});return results;}
+const results=testCompiler();for(const r of results)console.log(r.ok?"PASS "+r.name:"FAIL "+r.name+" "+r.error);console.log(results.filter(r=>r.ok).length+"/"+results.length);if(results.some(r=>!r.ok))process.exitCode=1;

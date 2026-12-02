@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:02,000
+At zero voltage, the model remains at ambient temperature.
+
+2
+00:00:02,000 --> 00:00:06,000
+Each point is an independent 60 second experiment, not elapsed video time.
+
+3
+00:00:06,000 --> 00:00:08,000
+The result follows the electrical and thermal balance equations.

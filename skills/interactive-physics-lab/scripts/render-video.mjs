@@ -1,0 +1,9 @@
+import {readFileSync,existsSync,statSync,writeFileSync} from "node:fs";
+import {join,resolve} from "node:path";
+import {spawnSync} from "node:child_process";
+const dir=resolve(process.argv[2]||"dist"),m=JSON.parse(readFileSync(join(dir,"manifest.json"),"utf8"));
+if(m.version!==1||!Number.isInteger(m.frameCount)||m.frameCount<1||m.frameCount>1800||!Number.isInteger(m.fps)||m.fps<1||m.fps>60||m.width!==1280||m.height!==720||m.validation.numericPassed!==true)throw Error("invalid manifest");
+for(let i=0;i<m.frameCount;i++)if(!existsSync(join(dir,"frames","frame-"+String(i).padStart(6,"0")+".svg")))throw Error("missing frame "+i);
+const video=join(dir,"video.mp4");if(existsSync(video))throw Error("video already exists");
+const run=spawnSync("ffmpeg",["-nostdin","-n","-framerate",String(m.fps),"-start_number","0","-i",join(dir,"frames","frame-%06d.svg"),"-frames:v",String(m.frameCount),"-c:v","libx264","-pix_fmt","yuv420p","-movflags","+faststart",video],{stdio:"inherit"});if(run.error||run.status!==0)throw Error("FFmpeg render failed; requires SVG decoder and libx264");
+const probe=spawnSync("ffprobe",["-v","error","-count_frames","-select_streams","v:0","-show_entries","stream=codec_name,width,height,nb_read_frames,r_frame_rate:format=duration","-of","json",video],{encoding:"utf8"});if(probe.error||probe.status!==0)throw Error("ffprobe failed");const report=JSON.parse(probe.stdout),s=report.streams[0],[a,b]=s.r_frame_rate.split("/").map(Number);if(s.width!==m.width||s.height!==m.height||Number(s.nb_read_frames)!==m.frameCount||a/b!==m.fps||Math.abs(Number(report.format.duration)-m.duration)>1/m.fps||statSync(video).size===0)throw Error("render verification failed");const evidence={status:"rendered",report,visualQA:"pending"};writeFileSync(join(dir,"render-report.json"),JSON.stringify(evidence,null,2),{flag:"wx"});console.log(JSON.stringify(evidence,null,2));

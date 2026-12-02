@@ -1,3 +1,9 @@
+# 0.3.0
+
+- Nine-part Project IR and shared dataset compiler, typed sweeps and timelines, cross-reference checks.
+- HTML and SVG video frame output, SRT, optional FFmpeg adapter.
+- 22 isolate checks; Node ESM, real browser and MP4 execution pending.
+
 # 0.2.0
 
 - Structured context analyzer, explicit modeling and interaction modes.

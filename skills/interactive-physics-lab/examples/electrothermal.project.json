@@ -1,0 +1,334 @@
+{
+  "version": 1,
+  "id": "electrothermal",
+  "title": "Electrical power and heating",
+  "context": {
+    "mode": "LAB",
+    "interaction": "auto",
+    "values": {
+      "goal": "Investigate electrical heating",
+      "object": "Ideal resistor and lumped thermal mass",
+      "observables": "Power in W and temperature in K",
+      "conditions": "Fixed 60 s, 293.15 K initial and ambient, constant R C G",
+      "accuracy": "Analytical tolerance 0.000001 K; manual review",
+      "audience": "First-year engineering students",
+      "assessment": "Predict heating trend",
+      "output": "Offline HTML and scientific video"
+    },
+    "capabilities": [
+      "temperature",
+      "resistor-current-power"
+    ],
+    "assumptions": [
+      "Ideal lumped model"
+    ]
+  },
+  "requirements": {
+    "version": 1,
+    "items": [
+      {
+        "id": "R1",
+        "text": "Power",
+        "criterion": "24 W at 12 V"
+      },
+      {
+        "id": "R2",
+        "text": "Temperature",
+        "criterion": "Absolute error <= 0.000001 K at 12 V"
+      },
+      {
+        "id": "R3",
+        "text": "Heating trend",
+        "criterion": "Nondecreasing temperature"
+      },
+      {
+        "id": "R4",
+        "text": "Visual and educational acceptance",
+        "criterion": "Manual review"
+      }
+    ]
+  },
+  "model": {
+    "version": 1,
+    "blocks": [
+      {
+        "id": "heater",
+        "model": "electrical.resistor@1",
+        "inputs": {
+          "U": {
+            "value": 12,
+            "unit": "V"
+          },
+          "R": {
+            "value": 6,
+            "unit": "ohm"
+          }
+        }
+      },
+      {
+        "id": "tank",
+        "model": "thermal.lumped@1",
+        "inputs": {
+          "T": {
+            "value": 293.15,
+            "unit": "K"
+          },
+          "Ta": {
+            "value": 293.15,
+            "unit": "K"
+          },
+          "P": {
+            "from": [
+              "heater",
+              "P"
+            ]
+          },
+          "C": {
+            "value": 418,
+            "unit": "J/K"
+          },
+          "G": {
+            "value": 1,
+            "unit": "W/K"
+          },
+          "dt": {
+            "value": 60,
+            "unit": "s"
+          }
+        }
+      }
+    ],
+    "assumptions": [
+      "Constant resistance and heat capacity",
+      "Linear heat loss; no spatial field or phase change"
+    ],
+    "sources": [
+      "references/physics.md#thermal",
+      "references/physics.md#electrical"
+    ]
+  },
+  "geometry": {
+    "version": 1,
+    "parts": [
+      {
+        "id": "base",
+        "parent": null,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          8,
+          4,
+          0.25
+        ],
+        "color": "#b6aa91"
+      },
+      {
+        "id": "heater",
+        "parent": "base",
+        "origin": [
+          0.5,
+          1,
+          0.25
+        ],
+        "size": [
+          2,
+          2,
+          1
+        ],
+        "color": "#d9a25b"
+      },
+      {
+        "id": "tank",
+        "parent": "base",
+        "origin": [
+          4,
+          1,
+          0.25
+        ],
+        "size": [
+          3,
+          2,
+          3
+        ],
+        "color": "#77b6c4",
+        "shell": true
+      }
+    ],
+    "units": "schematic units",
+    "note": "Illustrative geometry, not an equipment drawing."
+  },
+  "experiment": {
+    "version": 1,
+    "kind": "sweep",
+    "target": [
+      "heater",
+      "U"
+    ],
+    "unit": "V",
+    "values": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24
+    ]
+  },
+  "learning": {
+    "version": 1,
+    "objectives": [
+      "Predict how voltage affects thermal response"
+    ],
+    "tasks": [
+      {
+        "id": "T1",
+        "requirement": "R4",
+        "prompt": "At fixed resistance, what happens to power when voltage doubles?",
+        "options": [
+          "Doubles",
+          "Quadruples",
+          "Stays constant"
+        ],
+        "correct": 1,
+        "feedback": "P = U squared / R."
+      }
+    ]
+  },
+  "ui": {
+    "version": 1,
+    "control": "sample-index",
+    "xLabel": "Applied voltage",
+    "readouts": [
+      {
+        "label": "Power",
+        "output": [
+          "heater",
+          "P"
+        ]
+      },
+      {
+        "label": "Temperature",
+        "output": [
+          "tank",
+          "T"
+        ]
+      }
+    ],
+    "plot": {
+      "label": "Temperature",
+      "output": [
+        "tank",
+        "T"
+      ]
+    }
+  },
+  "validation": {
+    "version": 1,
+    "checks": [
+      {
+        "id": "V1",
+        "requirement": "R1",
+        "kind": "near",
+        "output": [
+          "heater",
+          "P"
+        ],
+        "unit": "W",
+        "index": 4,
+        "expected": 24,
+        "tolerance": 1e-12,
+        "source": "Hand calculation 12 squared / 6"
+      },
+      {
+        "id": "V2",
+        "requirement": "R2",
+        "kind": "near",
+        "output": [
+          "tank",
+          "T"
+        ],
+        "unit": "K",
+        "index": 4,
+        "expected": 296.3591463737334,
+        "tolerance": 0.000001,
+        "source": "Analytical expression 293.15+24*(1-exp(-60/418))"
+      },
+      {
+        "id": "V3",
+        "requirement": "R3",
+        "kind": "nondecreasing",
+        "output": [
+          "tank",
+          "T"
+        ],
+        "unit": "K",
+        "tolerance": 1e-12
+      },
+      {
+        "id": "V4",
+        "requirement": "R4",
+        "kind": "manual",
+        "procedure": "Check labels, keyboard, contrast, quiz and scientific claims"
+      }
+    ]
+  },
+  "video": {
+    "version": 1,
+    "fps": 24,
+    "width": 1280,
+    "height": 720,
+    "shots": [
+      {
+        "id": "S1",
+        "title": "Electrical heating",
+        "caption": "At zero voltage, the model remains at ambient temperature.",
+        "frames": 48,
+        "samples": [
+          0,
+          0
+        ],
+        "yaw": [
+          40,
+          50
+        ],
+        "xray": false
+      },
+      {
+        "id": "S2",
+        "title": "Change input, observe response",
+        "caption": "Each point is an independent 60 second experiment, not elapsed video time.",
+        "frames": 96,
+        "samples": [
+          0,
+          8
+        ],
+        "yaw": [
+          50,
+          80
+        ],
+        "xray": false
+      },
+      {
+        "id": "S3",
+        "title": "Compare power and temperature",
+        "caption": "The result follows the electrical and thermal balance equations.",
+        "frames": 48,
+        "samples": [
+          4,
+          4
+        ],
+        "yaw": [
+          80,
+          45
+        ],
+        "xray": true
+      }
+    ]
+  }
+}

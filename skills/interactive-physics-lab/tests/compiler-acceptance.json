@@ -1,0 +1,125 @@
+{
+  "execution": "Fetched existing runtime plus proposed compiler in JavaScript isolate, ESM imports stripped; Node ESM and browser not checked",
+  "tests": [
+    {
+      "name": "nine IRs compile",
+      "ok": true
+    },
+    {
+      "name": "three numeric checks pass",
+      "ok": true
+    },
+    {
+      "name": "manual gate pending",
+      "ok": true
+    },
+    {
+      "name": "missing IR rejected",
+      "ok": true
+    },
+    {
+      "name": "missing context rejected",
+      "ok": true
+    },
+    {
+      "name": "unselected model rejected",
+      "ok": true
+    },
+    {
+      "name": "invalid UI port",
+      "ok": true
+    },
+    {
+      "name": "invalid sweep unit",
+      "ok": true
+    },
+    {
+      "name": "unordered sweep",
+      "ok": true
+    },
+    {
+      "name": "uncovered requirement",
+      "ok": true
+    },
+    {
+      "name": "invalid learning link",
+      "ok": true
+    },
+    {
+      "name": "numeric failure gates both outputs",
+      "ok": true
+    },
+    {
+      "name": "timeline dataset",
+      "ok": true
+    },
+    {
+      "name": "shot endpoints",
+      "ok": true
+    },
+    {
+      "name": "frame bounds",
+      "ok": true
+    },
+    {
+      "name": "bad shot sample",
+      "ok": true
+    },
+    {
+      "name": "frame budget",
+      "ok": true
+    },
+    {
+      "name": "192 repeatable SVG frames",
+      "ok": true
+    },
+    {
+      "name": "SRT timing",
+      "ok": true
+    },
+    {
+      "name": "same renderer for HTML and video",
+      "ok": true
+    },
+    {
+      "name": "script injection escaped",
+      "ok": true
+    },
+    {
+      "name": "determinism and immutability",
+      "ok": true
+    }
+  ],
+  "validation": {
+    "checks": [
+      {
+        "id": "V1",
+        "requirement": "R1",
+        "status": "pass",
+        "actual": 24
+      },
+      {
+        "id": "V2",
+        "requirement": "R2",
+        "status": "pass",
+        "actual": 296.3591463737334
+      },
+      {
+        "id": "V3",
+        "requirement": "R3",
+        "status": "pass",
+        "actual": 0.2005716483583342
+      },
+      {
+        "id": "V4",
+        "requirement": "R4",
+        "status": "pending-manual",
+        "procedure": "Check labels, keyboard, contrast, quiz and scientific claims"
+      }
+    ],
+    "numericPassed": true,
+    "pendingManual": 1,
+    "passed": false
+  },
+  "frameCount": 192
+}

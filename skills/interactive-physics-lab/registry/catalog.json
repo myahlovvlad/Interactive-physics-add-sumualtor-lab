@@ -78,6 +78,34 @@
         "runtime/resolve.mjs"
       ],
       "registry": "registry/orchestration.json"
+    },
+    "compiler": {
+      "status": "partial",
+      "references": [
+        "references/compiler.md",
+        "references/compiler-architecture.md"
+      ],
+      "libraries": [
+        "runtime/compiler.mjs"
+      ],
+      "dependencies": [
+        "orchestration",
+        "composition",
+        "visual",
+        "education"
+      ]
+    },
+    "video": {
+      "status": "partial",
+      "references": [
+        "references/video.md"
+      ],
+      "libraries": [
+        "runtime/compiler.mjs"
+      ],
+      "dependencies": [
+        "compiler"
+      ]
     }
   }
 }

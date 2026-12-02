@@ -14,3 +14,5 @@ Use a local immutable version of each selected source. For external libraries re
 Machine-readable catalog: ../registry/catalog.json. Run `node scripts/resolve.mjs visual sciml` from the skill directory; it expands dependencies, deduplicates paths, verifies file existence. The resolver uses local allowlisted paths only.
 
 For planning and interviews: `node scripts/resolve.mjs orchestration`; use registry/orchestration.json and references/orchestration.md. Context-based selection is exposed separately by scripts/plan.mjs.
+
+Full product: `node scripts/resolve.mjs compiler`; video: `node scripts/resolve.mjs video`.

@@ -31,3 +31,13 @@ node scripts/build-demo.mjs electrothermal.html
 ## 0.2 — Intelligent orchestration
 
 From the skill directory run `node scripts/plan.mjs init examples/orchestration-context.json` to inspect a structured context, model candidates, missing requirements and next Grill Me question. Run `node tests/orchestration.mjs` for the 16 new checks. See [orchestration](skills/interactive-physics-lab/references/orchestration.md) and [Grill Me](skills/interactive-physics-lab/references/grill-me.md). Deterministic planning and approval gates, not autonomous agent execution. See the module status and limitations; no new physical solvers in this update.
+
+## 0.3 — Scientific Model Compiler + video
+
+From skill directory:
+```bash
+node tests/compiler.mjs
+node scripts/compile.mjs examples/electrothermal.project.json dist
+node scripts/render-video.mjs dist
+```
+Use a new output directory. Node required; FFmpeg SVG decoder, libx264 and ffprobe required for MP4. Outputs: shared dataset, validation, offline HTML, SVG frames, SRT, manifest, optional MP4. [IR example](skills/interactive-physics-lab/examples/electrothermal.project.json) · [Compiler](skills/interactive-physics-lab/references/compiler.md) · [Video](skills/interactive-physics-lab/references/video.md). 22 isolate checks; actual ESM/CLI/MP4/browser execution pending. No trained PINN, full CAE, Remotion/TTS or cinematic renderer. Preview only.

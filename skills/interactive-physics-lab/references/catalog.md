@@ -10,3 +10,5 @@
 | Multiscale, CAD/CAE, twins, collaboration | extensions.md | design contracts only |
 
 Use a local immutable version of each selected source. For external libraries record package/version, license, integrity hash and compatibility tests; adapters are opt-in and no remote code is fetched implicitly. A reference is knowledge, not an executable dependency.
+
+Machine-readable catalog: ../registry/catalog.json. Run `node scripts/resolve.mjs visual sciml` from the skill directory; it expands dependencies, deduplicates paths, verifies file existence. The resolver uses local allowlisted paths only.

@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "modules": {
+    "physics": {
+      "status": "implemented",
+      "references": [
+        "references/physics.md"
+      ],
+      "libraries": [
+        "runtime/models.mjs",
+        "runtime/numeric.mjs",
+        "runtime/registry.mjs"
+      ],
+      "registry": "registry/models.json"
+    },
+    "composition": {
+      "status": "implemented",
+      "references": [
+        "references/contracts.md"
+      ],
+      "libraries": [
+        "runtime/graph.mjs",
+        "runtime/timeline.mjs"
+      ],
+      "dependencies": [
+        "physics"
+      ]
+    },
+    "visual": {
+      "status": "partial",
+      "references": [
+        "references/visual.md"
+      ],
+      "libraries": [
+        "runtime/scene.mjs",
+        "runtime/components.mjs"
+      ],
+      "dependencies": [
+        "composition"
+      ]
+    },
+    "education": {
+      "status": "partial",
+      "references": [
+        "references/education.md"
+      ],
+      "libraries": [
+        "runtime/learning.mjs"
+      ]
+    },
+    "sciml": {
+      "status": "partial",
+      "references": [
+        "references/sciml.md"
+      ],
+      "libraries": [
+        "runtime/sciml.mjs"
+      ],
+      "dependencies": [
+        "physics"
+      ]
+    },
+    "extensions": {
+      "status": "design-only",
+      "references": [
+        "references/extensions.md"
+      ],
+      "libraries": []
+    }
+  }
+}

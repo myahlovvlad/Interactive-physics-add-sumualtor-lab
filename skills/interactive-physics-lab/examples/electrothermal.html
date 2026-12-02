@@ -1,0 +1,76 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Electrothermal laboratory</title><style>body{font:17px system-ui;max-width:760px;margin:auto;padding:20px;background:#faf6e9;color:#26332f}label{display:block;margin:12px 0}svg{width:100%;height:auto;border:1px solid #aaa}output{display:block;font-variant-numeric:tabular-nums}input{max-width:100%}</style><h1>Электротепловая лаборатория</h1><p>Идеальный резистор нагревает сосредоточенную теплоёмкость. Модель: постоянные параметры, тепловые потери пропорциональны разности температур.</p><label>Напряжение, В <input id="voltage" type="range" min="0" max="24" value="12"><span id="v"></span></label><label>Время, с <input id="time" type="range" min="0" max="600" value="60"><span id="t"></span></label><label>Поворот <input id="yaw" type="range" min="0" max="360" value="45"></label><label><input id="xr" type="checkbox"> Прозрачный корпус (схема)</label><svg id="view" viewBox="-6 -6 16 12" role="img" aria-label="Схематические нагреватель и бак"></svg><output id="result" aria-live="polite"></output><p>Не модель конкретного оборудования. Геометрия иллюстративная, температурное поле не рассчитывается.</p><script>function requireFinite(x,name="value"){if(typeof x!=="number"||!Number.isFinite(x))throw Error(name+" must be finite");return x;}
+
+function positive(x,name){requireFinite(x,name);if(x<=0)throw Error(name+" must be positive");return x;}
+
+function nonnegative(x,name){requireFinite(x,name);if(x<0)throw Error(name+" must be nonnegative");return x;}
+
+function checked(x,name="result"){return requireFinite(x,name);}
+
+function rk4(rhs,t,y,h){positive(h,"h");requireFinite(t,"t");if(!Array.isArray(y)||!y.length)throw Error("empty state");y.forEach(v=>requireFinite(v));const stage=(a,b)=>{const v=rhs(a,b);if(!Array.isArray(v)||v.length!==y.length)throw Error("rhs shape");return v.map(x=>requireFinite(x));};const add=(a,b,s)=>a.map((v,i)=>checked(v+s*b[i]));const k1=stage(t,y),k2=stage(t+h/2,add(y,k1,h/2)),k3=stage(t+h/2,add(y,k2,h/2)),k4=stage(t+h,add(y,k3,h));return y.map((v,i)=>checked(v+h*(k1[i]+2*k2[i]+2*k3[i]+k4[i])/6));}
+
+function integrate(rhs,y0,dt,steps){positive(dt,"dt");if(!Number.isInteger(steps)||steps<0||steps>100000)throw Error("steps range");let y=y0.map(v=>requireFinite(v));const rows=[{t:0,y:[...y]}];for(let i=0;i<steps;i++){y=rk4(rhs,i*dt,y,dt);rows.push({t:(i+1)*dt,y:[...y]});}return rows;}
+
+
+function heatStep(T,Ta,P,C,G,dt){nonnegative(T,"T");nonnegative(Ta,"Ta");nonnegative(P,"P");positive(C,"C");nonnegative(G,"G");nonnegative(dt,"dt");if(G===0)return checked(T+P*dt/C);const z=-Math.expm1(-G*dt/C);return checked(T+(Ta-T)*z+(P/C)*(z/(G/C)));}
+
+function cstrStep(c,cin,Q,V,k,dt){nonnegative(c,"c");nonnegative(cin,"cin");nonnegative(Q,"Q");positive(V,"V");nonnegative(k,"k");nonnegative(dt,"dt");const a=Q/V+k;return a===0?c:checked(c+(Q/V*cin/a-c)*(-Math.expm1(-a*dt)));}
+
+function batchStep(c,k,dt){return checked(nonnegative(c,"c")*Math.exp(-nonnegative(k,"k")*nonnegative(dt,"dt")));}
+
+function gearSpeed(w,z1,z2){requireFinite(w,"omega");if(!Number.isInteger(z1)||!Number.isInteger(z2)||z1<=0||z2<=0)throw Error("teeth");return checked(-w*z1/z2);}
+
+function resistor(U,R){requireFinite(U,"U");positive(R,"R");return {I:checked(U/R),P:checked(U*U/R)};}
+
+function beerLambert(epsilon,c,l){return checked(nonnegative(epsilon,"epsilon")*nonnegative(c,"c")*nonnegative(l,"l"));}
+
+function torricelli(h,g,Cd,A){nonnegative(h,"h");positive(g,"g");nonnegative(Cd,"Cd");if(Cd>1)throw Error("Cd <= 1");return checked(nonnegative(A,"A")*Cd*Math.sqrt(2*g*h));}
+
+function transfer(a,b,capacity,Q,dt){nonnegative(a,"a");nonnegative(b,"b");nonnegative(capacity,"capacity");nonnegative(Q,"Q");nonnegative(dt,"dt");if(b>capacity)throw Error("receiver over capacity");const v=Math.min(a,capacity-b,Q*dt);return {a:a-v,b:b+v,moved:v};}
+
+function diffusionStep(c,D,dx,dt){if(!Array.isArray(c)||c.length<3)throw Error("grid");c.forEach(x=>nonnegative(x,"c"));nonnegative(D,"D");positive(dx,"dx");nonnegative(dt,"dt");const r=D*dt/(dx*dx);if(!Number.isFinite(r)||r>0.5)throw Error("explicit diffusion CFL > 0.5");return c.map((x,i)=>checked(x+r*((c[i-1]??x)-2*x+(c[i+1]??x))));}
+
+
+const registry = {
+"thermal.lumped@1": { ...{"level":"L1","inputs":{"T":"K","Ta":"K","P":"W","C":"J/K","G":"W/K","dt":"s"},"outputs":{"T":"K"},"reference":"references/physics.md#thermal"}, run: p=>({T:heatStep(p.T,p.Ta,p.P,p.C,p.G,p.dt)}) },
+"chemical.cstr@1": { ...{"level":"L1","inputs":{"c":"mol/m3","cin":"mol/m3","Q":"m3/s","V":"m3","k":"1/s","dt":"s"},"outputs":{"c":"mol/m3"},"reference":"references/physics.md#chemical"}, run: p=>({c:cstrStep(p.c,p.cin,p.Q,p.V,p.k,p.dt)}) },
+"chemical.batch@1": { ...{"level":"L1","inputs":{"c":"mol/m3","k":"1/s","dt":"s"},"outputs":{"c":"mol/m3"},"reference":"references/physics.md#chemical"}, run: p=>({c:batchStep(p.c,p.k,p.dt)}) },
+"mechanical.gear@1": { ...{"level":"L1","inputs":{"w":"rad/s","z1":"1","z2":"1"},"outputs":{"w":"rad/s"},"reference":"references/physics.md#mechanical"}, run: p=>({w:gearSpeed(p.w,p.z1,p.z2)}) },
+"electrical.resistor@1": { ...{"level":"L1","inputs":{"U":"V","R":"ohm"},"outputs":{"I":"A","P":"W"},"reference":"references/physics.md#electrical"}, run: p=>resistor(p.U,p.R) },
+"optical.beer@1": { ...{"level":"L1","inputs":{"epsilon":"m2/mol","c":"mol/m3","l":"m"},"outputs":{"A":"1"},"reference":"references/physics.md#optical"}, run: p=>({A:beerLambert(p.epsilon,p.c,p.l)}) },
+"fluid.orifice@1": { ...{"level":"L1","inputs":{"h":"m","g":"m/s2","Cd":"1","A":"m2"},"outputs":{"Q":"m3/s"},"reference":"references/physics.md#fluid"}, run: p=>({Q:torricelli(p.h,p.g,p.Cd,p.A)}) },
+"fluid.transfer@1": { ...{"level":"L1","inputs":{"a":"m3","b":"m3","capacity":"m3","Q":"m3/s","dt":"s"},"outputs":{"a":"m3","b":"m3","moved":"m3"},"reference":"references/physics.md#fluid"}, run: p=>transfer(p.a,p.b,p.capacity,p.Q,p.dt) }
+};
+
+
+
+function topo(ids,edges){if(new Set(ids).size!==ids.length)throw Error("duplicate id");const indeg=new Map(ids.map(x=>[x,0])),out=new Map(ids.map(x=>[x,[]]));for(const [a,b] of edges){if(!indeg.has(a)||!indeg.has(b))throw Error("unknown edge");out.get(a).push(b);indeg.set(b,indeg.get(b)+1);}const q=ids.filter(x=>indeg.get(x)===0).sort(),order=[];while(q.length){const a=q.shift();order.push(a);for(const b of out.get(a).sort()){indeg.set(b,indeg.get(b)-1);if(indeg.get(b)===0){q.push(b);q.sort();}}}if(order.length!==ids.length)throw Error("cycle requires coupled solver");return order;}
+
+function getModel(id){if(!Object.hasOwn(registry,id))throw Error("unknown model "+id);return registry[id];}
+
+function runBlock(id,inputs){const m=getModel(id);if(!inputs||Object.keys(inputs).length!==Object.keys(m.inputs).length)throw Error("input shape");const p={};for(const [key,unit] of Object.entries(m.inputs)){const x=inputs[key];if(!x||x.unit!==unit)throw Error("unit mismatch "+key);p[key]=requireFinite(x.value,key);}const result=m.run(p);return Object.fromEntries(Object.entries(m.outputs).map(([k,unit])=>[k,{value:requireFinite(result[k],k),unit}]));}
+
+function runGraph(spec){if(spec.version!==1||!Array.isArray(spec.blocks)||spec.blocks.length>256)throw Error("IR version or size");const blocks=new Map(spec.blocks.map(b=>[b.id,b]));for(const id of blocks.keys())if(typeof id!=="string"||!/^[A-Za-z][A-Za-z0-9_-]*$/.test(id))throw Error("invalid id");const ids=spec.blocks.map(b=>b.id),edges=[];for(const b of spec.blocks){const m=getModel(b.model);if(!b.inputs||Object.keys(b.inputs).length!==Object.keys(m.inputs).length)throw Error("input shape");for(const [key,unit] of Object.entries(m.inputs)){const x=b.inputs[key];if(!x||typeof x!=="object")throw Error("missing input");if(Object.hasOwn(x,"from")){if(!Array.isArray(x.from)||x.from.length!==2)throw Error("invalid link");const [src,port]=x.from,up=blocks.get(src);if(!up||getModel(up.model).outputs[port]!==unit)throw Error("incompatible link");edges.push([src,b.id]);}else{if(x.unit!==unit)throw Error("unit mismatch");requireFinite(x.value);}}}const result=Object.create(null);for(const id of topo(ids,edges)){const b=blocks.get(id);const inputs=Object.fromEntries(Object.entries(b.inputs).map(([k,v])=>[k,Object.hasOwn(v,"from")?result[v.from[0]][v.from[1]]:v]));result[id]=runBlock(b.model,inputs);}return result;}
+
+
+
+function project(point,yaw,pitch){if(!Array.isArray(point)||point.length!==3)throw Error("point");point.forEach(x=>requireFinite(x));requireFinite(yaw);requireFinite(pitch);const [x,y,z]=point,a=yaw*Math.PI/180,b=pitch*Math.PI/180;return [x*Math.cos(a)-y*Math.sin(a),(x*Math.sin(a)+y*Math.cos(a))*Math.sin(b)-z*Math.cos(b), (x*Math.sin(a)+y*Math.cos(a))*Math.cos(b)+z*Math.sin(b)];}
+
+function boxMesh(origin,size){if(origin.length!==3||size.length!==3)throw Error("box shape");origin.forEach(x=>requireFinite(x));size.forEach(x=>positive(x,"size"));const [x,y,z]=origin,[a,b,c]=size;return {vertices:[[x,y,z],[x+a,y,z],[x+a,y+b,z],[x,y+b,z],[x,y,z+c],[x+a,y,z+c],[x+a,y+b,z+c],[x,y+b,z+c]],faces:[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]};}
+
+function overlap(a,b){return a.origin.every((x,i)=>Math.min(x+a.size[i],b.origin[i]+b.size[i])-Math.max(x,b.origin[i])>1e-9);}
+
+function validateScene(s){if(s.version!==1||!Array.isArray(s.parts)||s.parts.length>256)throw Error("scene contract");const ids=s.parts.map(p=>p.id),by=new Map(s.parts.map(p=>[p.id,p]));for(const p of s.parts){if(typeof p.id!=="string"||!/^[A-Za-z][A-Za-z0-9_-]*$/.test(p.id))throw Error("part id");boxMesh(p.origin,p.size);if(p.parent!==null&&!by.has(p.parent))throw Error("unknown parent");if(!/^#[a-fA-F0-9]{6}$/.test(p.color))throw Error("color");}if(s.parts.filter(p=>p.parent===null).length!==1)throw Error("exactly one root");topo(ids,s.parts.filter(p=>p.parent!==null).map(p=>[p.parent,p.id]));const warnings=[];for(let i=0;i<s.parts.length;i++)for(let j=i+1;j<s.parts.length;j++)if(overlap(s.parts[i],s.parts[j]))warnings.push("AABB overlap: "+ids[i]+" / "+ids[j]);return warnings;}
+
+function renderScene(s,yaw=45,pitch=30,xray=false){const warnings=validateScene(s),faces=[];for(const p of s.parts){const mesh=boxMesh(p.origin,p.size),v=mesh.vertices.map(a=>project(a,yaw,pitch));for(const f of mesh.faces){const pts=f.map(i=>v[i]),area=pts.reduce((sum,a,i)=>{const b=pts[(i+1)%pts.length];return sum+a[0]*b[1]-b[0]*a[1];},0);if(area<=1e-9)continue;faces.push({id:p.id,d:pts.reduce((q,a)=>q+a[2],0)/pts.length,pts,color:p.color,opacity:xray&&p.shell?0.25:1});}}faces.sort((a,b)=>a.d-b.d||a.id.localeCompare(b.id));return {warnings,faces};}
+
+function learningStep(state,event){const phases=["orient","guided","explain","independent","transfer"];if(!phases.includes(state.phase))throw Error("unknown phase");if(!event||typeof event.taskId!=="string"||!event.taskId||typeof event.correct!=="boolean"||typeof event.hints!=="number"||!Number.isInteger(event.hints)||event.hints<0)throw Error("invalid evidence");const log=[...state.log,{...event,phase:state.phase}];let i=phases.indexOf(state.phase);const distinct=new Set(log.filter(e=>e.phase===state.phase&&e.correct&&(i<3||e.hints===0)).map(e=>e.taskId));if(distinct.size>=(i===3?2:1)&&i<4)i++;return {phase:phases[i],log};}
+
+
+
+function fitDecay(rows,c0){positive(c0,"c0");if(!Array.isArray(rows)||rows.length<2)throw Error("need at least 2 points");let xx=0,xy=0;for(const {t,c} of rows){nonnegative(t,"t");positive(c,"c");xx+=t*t;xy+=t*(Math.log(c0)-Math.log(c));}positive(xx,"time variation");return {kind:"constrained-decay-v1",c0,k:Math.max(0,checked(xy/xx)),tMax:Math.max(...rows.map(r=>r.t))};}
+
+function decayPredict(model,t){if(model.kind!=="constrained-decay-v1")throw Error("unknown model");positive(model.c0,"c0");nonnegative(model.k,"k");nonnegative(t,"t");positive(model.tMax,"tMax");if(t>model.tMax)throw Error("out of training domain");return batchStep(model.c0,model.k,t);}
+
+function validateDecay(model,holdout,maxRelativeError){nonnegative(maxRelativeError,"maxRelativeError");if(!Array.isArray(holdout)||!holdout.length)throw Error("independent holdout required");let maxError=0;for(const {t,c} of holdout){positive(c,"c");maxError=Math.max(maxError,Math.abs(decayPredict(model,t)-c)/c);}return {accepted:maxError<=maxRelativeError,maxRelativeError:maxError};}
+
+const spec={"version":1,"blocks":[{"id":"heater","model":"electrical.resistor@1","inputs":{"U":{"value":12,"unit":"V"},"R":{"value":6,"unit":"ohm"}}},{"id":"tank","model":"thermal.lumped@1","inputs":{"T":{"value":293.15,"unit":"K"},"Ta":{"value":293.15,"unit":"K"},"P":{"from":["heater","P"]},"C":{"value":418,"unit":"J/K"},"G":{"value":1,"unit":"W/K"},"dt":{"value":60,"unit":"s"}}}]};const scene={"version":1,"parts":[{"id":"base","parent":null,"origin":[0,0,0],"size":[8,4,0.25],"color":"#b6aa91"},{"id":"heater","parent":"base","origin":[0.5,1,0.25],"size":[2,2,1],"color":"#d9a25b"},{"id":"tank","parent":"base","origin":[4,1,0.25],"size":[3,2,3],"color":"#77b6c4","shell":true}]};const el=id=>document.getElementById(id);function update(){const U=Number(el("voltage").value),dt=Number(el("time").value);spec.blocks[0].inputs.U.value=U;spec.blocks[1].inputs.dt.value=dt;const r=runGraph(spec);el("v").textContent=U;el("t").textContent=dt;el("result").textContent="Мощность: "+r.heater.P.value.toFixed(2)+" Вт; температура: "+(r.tank.T.value-273.15).toFixed(2)+" °C";const f=renderScene(scene,Number(el("yaw").value),30,el("xr").checked);el("view").replaceChildren(...f.faces.map(a=>{const p=document.createElementNS("http://www.w3.org/2000/svg","polygon");p.setAttribute("points",a.pts.map(v=>v.slice(0,2).join(",")).join(" "));p.setAttribute("fill",a.color);p.setAttribute("fill-opacity",a.opacity);p.setAttribute("stroke","#36453f");p.setAttribute("stroke-width",".04");return p;}));}for(const id of ["voltage","time","yaw","xr"])el(id).addEventListener("input",update);update();</script></html>

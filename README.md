@@ -1,20 +1,29 @@
 # Interactive Physics & Simulator Lab
 
-Единый агентский skill: декларативные физические модели, реестр переиспользуемых вычислительных блоков, граф типизированных связей, SVG-схемы и учебный слой. Начальный релиз 0.1.0. Не является CAE-пакетом или валидированным цифровым двойником.
+Единый агентский skill: физические законы, декларативные модели, переиспользуемые библиотеки, детерминированные вычисления и интерактивные учебные схемы.
 
-## Quick start
+## Запуск (Node 22, без npm-зависимостей)
 
 ```bash
 git clone https://github.com/myahlovvlad/Interactive-physics-add-sumualtor-lab.git
 cd Interactive-physics-add-sumualtor-lab/skills/interactive-physics-lab
+node scripts/resolve.mjs physics composition sciml
 node tests/suite.mjs
+node tests/extensions.mjs
 node scripts/build-demo.mjs electrothermal.html
 ```
 
-Open electrothermal.html locally. Node 22 recommended; no npm dependencies. For agent integration point the agent to [SKILL.md](skills/interactive-physics-lab/SKILL.md) and preserve its relative directory structure. Installation via external skill managers is not verified.
+Откройте electrothermal.html локально. Для агента входная точка — [SKILL.md](skills/interactive-physics-lab/SKILL.md). Сохраняйте относительные каталоги. Установка через внешние skill managers не проверена.
 
-## Implemented
-Eight registered analytic blocks, RK4, conservative explicit 1D diffusion, physics-constrained decay calibration, unit-checked acyclic coupling, simple box projection and scene checks, educational evidence progression, autonomous demo builder. See [catalog](skills/interactive-physics-lab/references/catalog.md) and [extensions](skills/interactive-physics-lab/references/extensions.md).
+## Архитектура 0.1.0
+- Registry: восемь аналитических физических блоков с SI-портами, каталог модулей и зависимостей.
+- Runtime: RK4, диффузия 1D, DAG, фиксированный временной шаг с событиями и обратными связями между шагами.
+- Scientific ML: constrained regression для кинетики первого порядка, проверка holdout и области применимости.
+- Geometry: коробчатые сцены, цилиндрическая сетка и расчёт параметров шестерни.
+- Learning: правила перехода между этапами по свидетельствам освоения.
+- Build: автономный HTML электротеплового примера.
 
-## Acceptance
-29 in-isolate checks of the function definitions before module serialization; see tests/acceptance.json. Node import/build and actual browser acceptance are separate and not yet demonstrated at publication. No exact occlusion, full CAD/CAE, trained PINN, live twin or full original Colorfigures engine migration. 
+[Каталог](skills/interactive-physics-lab/references/catalog.md) · [Физика](skills/interactive-physics-lab/references/physics.md) · [Контракты](skills/interactive-physics-lab/references/contracts.md) · [Расширения](skills/interactive-physics-lab/references/extensions.md)
+
+## Приёмка и ограничения
+40 проверок функций в JS-изоляте: 29 основных и 11 дополнительных. Основные повторно проверены из опубликованного исходника после снятия ESM-деклараций. Полноценный запуск Node ESM и браузерная визуальная приёмка пока не подтверждены. HTML собран из исходника и проверен на синтетическом DOM; это не реальный браузер. Не реализованы полноценный CAD/CAE, обучение нейросетевых PINN, точная обработка перекрытий, исходный Colorfigures runtime, живой цифровой двойник; проектные контракты приведены отдельно.

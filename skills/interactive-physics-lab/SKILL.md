@@ -8,14 +8,14 @@ description: Design and verify reusable interactive physics, chemistry, engineer
 Act as a scientific model architect, not a generator of ad hoc animation code. Default to offline, deterministic, SI-based calculations. Read only the references required by the task.
 
 ## Route
-1. Read [catalog](references/catalog.md). Define phenomenon, learning objective, observable, units, input ranges, fidelity and acceptance tolerances.
+1. Read [catalog](references/catalog.md). Run `node scripts/resolve.mjs physics composition` (replace arguments with needed modules) to get exact references and libraries, including dependencies. Define phenomenon, learning objective, observable, units, input ranges, fidelity and acceptance tolerances.
 2. For calculations, inspect [registry](registry/models.json) and the corresponding section of [physics](references/physics.md). Reuse versioned runtime blocks. Never duplicate formulas in rendering code.
-3. For composition, read [contracts](references/contracts.md). Write Model IR JSON, typed links, initial/boundary conditions, provenance and validity domain. Use runGraph for feed-forward dependencies; cycles need an explicit coupled solver.
+3. For composition, read [contracts](references/contracts.md). Write Model IR JSON, typed links, initial/boundary conditions, provenance and validity domain. Use runGraph for feed-forward dependencies; cycles need an explicit coupled solver; for previous-step feedback and fixed-tick events use `runTimeline`.
 4. For geometry and visualization read [visual](references/visual.md); use Scene IR and reusable geometry primitives. Never treat static parent order as visibility order.
 5. For learning and experiments read [education](references/education.md). Require prediction, manipulation, measurement, explanation and transfer evidence; no click-count mastery.
 6. For data-driven acceleration read [sciml](references/sciml.md). Start with analytical/ODE baseline. Fit only necessary parameters; validate on independent data, reject extrapolation, record training and model versions.
 7. For external tools, multiscale, digital twins and extended features read [extensions](references/extensions.md). Do not claim an adapter or solver exists just because a reference lists it.
-8. Run node tests/suite.mjs and verify every new model against analytical/reference data, boundary cases, invariants, step refinement and deterministic replay. Generate an offline HTML via node scripts/build-demo.mjs for the sample. Perform visual, mobile and keyboard tests before release. Report actual evidence and blockers.
+8. Run `node tests/suite.mjs` and `node tests/extensions.mjs` and verify every new model against analytical/reference data, boundary cases, invariants, step refinement and deterministic replay. Generate an offline HTML via node scripts/build-demo.mjs for the sample. Perform visual, mobile and keyboard tests before release. Report actual evidence and blockers.
 
 ## Non-negotiable rules
 - Physics state is independent of frames, device speed, camera and UI; fixed simulation clock, explicit event order.

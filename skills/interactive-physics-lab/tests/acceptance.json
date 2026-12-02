@@ -1,5 +1,5 @@
 {
-  "execution": "Same function definitions executed in isolated JavaScript engine before serializing modules; Node module import and browser acceptance pending",
+  "execution": "29/29 also rerun from retrieved GitHub runtime and test source after removing ESM declarations. Node import and browser acceptance pending.",
   "results": [
     {
       "name": "RK4 convergence",

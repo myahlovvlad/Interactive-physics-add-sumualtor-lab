@@ -1,0 +1,49 @@
+{
+  "execution": "JavaScript isolate, imported previously published core function source after removal of ESM declarations; new module function definitions executed before publishing.",
+  "results": [
+    {
+      "name": "timeline matches analytic solution",
+      "ok": true
+    },
+    {
+      "name": "timeline deterministic and immutable",
+      "ok": true
+    },
+    {
+      "name": "timeline ordered parameter event",
+      "ok": true
+    },
+    {
+      "name": "timeline rejects conflicting event",
+      "ok": true
+    },
+    {
+      "name": "timeline rejects feedback mismatch",
+      "ok": true
+    },
+    {
+      "name": "cylinder closed mesh counts",
+      "ok": true
+    },
+    {
+      "name": "cylinder rejects negative radius",
+      "ok": true
+    },
+    {
+      "name": "gear module geometry",
+      "ok": true
+    },
+    {
+      "name": "reference resolution deduplicates dependencies",
+      "ok": true
+    },
+    {
+      "name": "unknown module rejected",
+      "ok": true
+    },
+    {
+      "name": "catalog path traversal rejected",
+      "ok": true
+    }
+  ]
+}

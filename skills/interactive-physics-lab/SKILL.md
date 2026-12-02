@@ -13,6 +13,9 @@ Read [orchestration](references/orchestration.md) first for new projects. Interp
 ## Scientific Model Compiler
 For full products read [compiler](references/compiler.md); use `examples/electrothermal.project.json` as the contract and resolve `compiler` or `video` modules. Keep nine IRs in a versioned Project IR. Run `node scripts/compile.mjs project.json dist` and inspect validation. For video read [video](references/video.md), then `node scripts/render-video.mjs dist` with verified FFmpeg/ffprobe. Share computed results; never duplicate physics formulas in rendering. Outputs remain previews until independent acceptance.
 
+## Hybrid cinematic narration profile
+For hybrid + cinematic + analytical + narration + grill, read [hybrid](references/hybrid.md) and resolve `hybrid`. Use `examples/electrothermal.hybrid.json` as the contract. Preserve selected profile, interview only unresolved requirements. Run `node scripts/compile-hybrid.mjs project.json new-dir preview|tts|clips:/path` and `node scripts/render-hybrid.mjs new-dir` only after measured audio. Do not claim baseline TTS is studio quality. Run `node tests/hybrid.mjs`.
+
 ## Route
 1. Read [catalog](references/catalog.md). Run `node scripts/resolve.mjs physics composition` (replace arguments with needed modules) to get exact references and libraries, including dependencies. Define phenomenon, learning objective, observable, units, input ranges, fidelity and acceptance tolerances.
 2. For calculations, inspect [registry](registry/models.json) and the corresponding section of [physics](references/physics.md). Reuse versioned runtime blocks. Never duplicate formulas in rendering code.

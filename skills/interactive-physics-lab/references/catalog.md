@@ -16,3 +16,5 @@ Machine-readable catalog: ../registry/catalog.json. Run `node scripts/resolve.mj
 For planning and interviews: `node scripts/resolve.mjs orchestration`; use registry/orchestration.json and references/orchestration.md. Context-based selection is exposed separately by scripts/plan.mjs.
 
 Full product: `node scripts/resolve.mjs compiler`; video: `node scripts/resolve.mjs video`.
+
+Hybrid cinematic narrated product: `node scripts/resolve.mjs hybrid`. Read hybrid.md. Reuses compiler, video and physical libraries.

@@ -1,0 +1,26 @@
+import {cloneIR} from "../runtime/compiler.mjs";
+import {compileHybrid,hybridHtml,cinematicFrame,speechSrt} from "../runtime/hybrid.mjs";
+import {readFileSync} from "node:fs";
+const read=p=>JSON.parse(readFileSync(new URL("../"+p,import.meta.url),"utf8"));const example=read("examples/electrothermal.hybrid.json"),policy=read("registry/orchestration.json"),models=read("registry/models.json"),catalog=read("registry/catalog.json");
+function testsHybrid(){const results=[],t=(name,fn)=>{try{if(!fn())throw Error("assertion");results.push({name,ok:true});}catch(e){results.push({name,ok:false,error:String(e)});}},bad=fn=>{try{fn();return false;}catch{return true;}},mut=fn=>{const p=cloneIR(example);fn(p);return p;},compile=(p=example,clips=null)=>compileHybrid(p,policy,models,catalog,clips),b=compile(),clips=[{shot:"S1",samples:480001},{shot:"S2",samples:960000},{shot:"S3",samples:480000}],a=compile(example,clips);
+t("profile and interview",()=>b.profile.product==="hybrid"&&b.session.context.interaction==="grill-me"&&!b.releaseReady);
+t("missing audio explicit",()=>b.narration.status==="pending-audio");
+t("unknown profile",()=>bad(()=>compile(mut(p=>p.profile.visual="other"))));
+t("grill enforced",()=>bad(()=>compile(mut(p=>p.context.interaction="auto"))));
+t("missing context blocked",()=>bad(()=>compile(mut(p=>delete p.context.values.goal))));
+t("L1 only",()=>{const m=cloneIR(models);m["thermal.lumped@1"].level="L2";return bad(()=>compileHybrid(example,policy,m,catalog));});
+t("cue count and order",()=>bad(()=>compile(mut(p=>p.narration.cues.pop())))&&bad(()=>compile(mut(p=>p.narration.cues.reverse()))));
+t("dash rejected",()=>bad(()=>compile(mut(p=>p.narration.cues[0].text="Текст — пауза"))));
+t("FPS exact sample alignment",()=>bad(()=>compile(mut(p=>p.video.fps=29))));
+t("round up and padding",()=>a.narration.schedule[0].frames===253);
+t("PCM alignment",()=>a.narration.totalSamples===a.compiled.frameCount*2000&&a.narration.schedule.every(x=>x.speechSamples+x.paddingSamples===x.frames*2000));
+t("continuous offsets",()=>a.narration.schedule[1].startSample===a.narration.schedule[0].frames*2000);
+t("invalid samples",()=>bad(()=>compile(example,[...clips.slice(0,2),{shot:"S3",samples:0}])));
+t("frame budget",()=>bad(()=>compile(example,clips.map(x=>({...x,samples:48000*100})))));
+t("physics unchanged after retiming",()=>JSON.stringify(b.compiled.rows)===JSON.stringify(a.compiled.rows));
+t("failed numeric check blocks output",()=>{const v=compile(mut(p=>p.validation.checks[0].expected=99));return bad(()=>hybridHtml(v.spec,v.compiled))&&bad(()=>cinematicFrame(v.spec,v.compiled,0));});
+t("192 repeated frames",()=>Array.from({length:b.compiled.frameCount},(_,i)=>cinematicFrame(b.spec,b.compiled,i)).every((s,i)=>s===cinematicFrame(b.spec,b.compiled,i)&&!/NaN|Infinity/.test(s)));
+t("HTML transcript and accessibility",()=>hybridHtml(b.spec,b.compiled).includes("Текст диктора")&&hybridHtml(b.spec,b.compiled).includes("aria-live"));
+t("measured speech subtitle duration",()=>speechSrt(a.narration.schedule).includes("00:00:00,000 --> 00:00:10,000"));
+t("immutable original",()=>example.video.shots[0].frames===48);return results;}
+const results=testsHybrid();for(const r of results)console.log(r.ok?"PASS "+r.name:"FAIL "+r.name+" "+r.error);console.log(results.filter(r=>r.ok).length+"/"+results.length);if(results.some(r=>!r.ok))process.exitCode=1;

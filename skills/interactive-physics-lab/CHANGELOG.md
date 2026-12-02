@@ -1,3 +1,10 @@
+# 0.4.0
+
+- Hybrid cinematic analytical narration / Grill Me profile.
+- Cinematic SVG components, offline HTML, quiz and transcript.
+- Narration IR, measured PCM retiming, optional local TTS or recorded WAV and narrated MP4 adapter.
+- 20 isolate checks; actual Node ESM, complete media pipeline and manual QA pending.
+
 # 0.3.0
 
 - Nine-part Project IR and shared dataset compiler, typed sweeps and timelines, cross-reference checks.

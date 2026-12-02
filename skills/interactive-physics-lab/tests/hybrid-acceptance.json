@@ -1,0 +1,85 @@
+{
+  "execution": "JS isolate with retrieved runtime sources; ESM and browser not verified",
+  "results": [
+    {
+      "name": "profile and interview",
+      "ok": true
+    },
+    {
+      "name": "missing audio explicit",
+      "ok": true
+    },
+    {
+      "name": "unknown profile",
+      "ok": true
+    },
+    {
+      "name": "grill enforced",
+      "ok": true
+    },
+    {
+      "name": "missing context blocked",
+      "ok": true
+    },
+    {
+      "name": "L1 only",
+      "ok": true
+    },
+    {
+      "name": "cue count and order",
+      "ok": true
+    },
+    {
+      "name": "dash rejected",
+      "ok": true
+    },
+    {
+      "name": "FPS exact sample alignment",
+      "ok": true
+    },
+    {
+      "name": "round up and padding",
+      "ok": true
+    },
+    {
+      "name": "PCM alignment",
+      "ok": true
+    },
+    {
+      "name": "continuous offsets",
+      "ok": true
+    },
+    {
+      "name": "invalid samples",
+      "ok": true
+    },
+    {
+      "name": "frame budget",
+      "ok": true
+    },
+    {
+      "name": "physics unchanged after retiming",
+      "ok": true
+    },
+    {
+      "name": "failed numeric check blocks output",
+      "ok": true
+    },
+    {
+      "name": "192 repeated frames",
+      "ok": true
+    },
+    {
+      "name": "HTML transcript and accessibility",
+      "ok": true
+    },
+    {
+      "name": "measured speech subtitle duration",
+      "ok": true
+    },
+    {
+      "name": "immutable original",
+      "ok": true
+    }
+  ]
+}

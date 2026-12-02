@@ -106,6 +106,19 @@
       "dependencies": [
         "compiler"
       ]
+    },
+    "hybrid": {
+      "status": "partial",
+      "references": [
+        "references/hybrid.md",
+        "references/hybrid-architecture.md"
+      ],
+      "libraries": [
+        "runtime/hybrid.mjs"
+      ],
+      "dependencies": [
+        "video"
+      ]
     }
   }
 }

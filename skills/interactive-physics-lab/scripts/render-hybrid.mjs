@@ -1,0 +1,15 @@
+import {readFileSync,writeFileSync,existsSync} from "node:fs";
+import {resolve,join} from "node:path";
+import {fileURLToPath} from "node:url";
+import {spawnSync} from "node:child_process";
+const dir=resolve(process.argv[2]||"dist-hybrid"),m=JSON.parse(readFileSync(join(dir,"manifest.json"),"utf8"));
+if(m.profile?.audio!=="narration"||m.narration?.status!=="measured"||m.validation?.numericPassed!==true||m.narration.totalSamples!==m.frameCount*48000/m.fps)throw Error("measured narration required");
+const wav=join(dir,"narration.wav"),target=join(dir,"video-narrated.mp4");if(!existsSync(wav)||existsSync(target))throw Error("missing narration or existing output");
+const invoke=(cmd,args,options={stdio:"inherit"})=>{const r=spawnSync(cmd,args,{...options,timeout:120000});if(r.error||r.status!==0)throw Error(cmd+" failed");return r.stdout;};
+const probe=p=>JSON.parse(invoke("ffprobe",["-v","error","-count_frames","-show_streams","-show_format","-of","json",p],{encoding:"utf8"}));
+const audio=probe(wav).streams.find(x=>x.codec_type==="audio");if(!audio||audio.sample_rate!=="48000"||audio.channels!==1||audio.codec_name!=="pcm_s16le"||Number(audio.duration_ts)!==m.narration.totalSamples||audio.time_base!=="1/48000")throw Error("WAV length or format mismatch");
+const silent=join(dir,"video.mp4");if(existsSync(silent))throw Error("silent output exists; use clean build directory");
+invoke(process.execPath,[fileURLToPath(new URL("./render-video.mjs",import.meta.url)),dir]);
+invoke("ffmpeg",["-nostdin","-n","-i",silent,"-i",wav,"-map","0:v:0","-map","1:a:0","-c:v","copy","-c:a","aac","-b:a","128k","-movflags","+faststart",target]);
+const report=probe(target),v=report.streams.find(x=>x.codec_type==="video"),a=report.streams.find(x=>x.codec_type==="audio");if(!v||!a||v.width!==1280||v.height!==720||Number(v.nb_read_frames)!==m.frameCount||a.codec_name!=="aac"||!Number.isFinite(Number(a.duration))||Math.abs(Number(a.duration)-m.duration)>.1||Math.abs(Number(report.format.duration)-m.duration)>.1)throw Error("mux verification failed");
+const evidence={status:"rendered",report,visualQA:"pending",speechQA:"pending",releaseReady:false};writeFileSync(join(dir,"narrated-render-report.json"),JSON.stringify(evidence,null,2),{flag:"wx"});console.log(JSON.stringify(evidence,null,2));

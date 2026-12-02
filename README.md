@@ -41,3 +41,13 @@ node scripts/compile.mjs examples/electrothermal.project.json dist
 node scripts/render-video.mjs dist
 ```
 Use a new output directory. Node required; FFmpeg SVG decoder, libx264 and ffprobe required for MP4. Outputs: shared dataset, validation, offline HTML, SVG frames, SRT, manifest, optional MP4. [IR example](skills/interactive-physics-lab/examples/electrothermal.project.json) · [Compiler](skills/interactive-physics-lab/references/compiler.md) · [Video](skills/interactive-physics-lab/references/video.md). 22 isolate checks; actual ESM/CLI/MP4/browser execution pending. No trained PINN, full CAE, Remotion/TTS or cinematic renderer. Preview only.
+
+## 0.4 — Hybrid cinematic + narration
+
+```bash
+node tests/hybrid.mjs
+node scripts/compile-hybrid.mjs examples/electrothermal.hybrid.json dist-preview preview
+node scripts/compile-hybrid.mjs examples/electrothermal.hybrid.json dist-voice tts
+node scripts/render-hybrid.mjs dist-voice
+```
+Run from skill directory with fresh dirs. espeak-ng/espeak, FFmpeg and ffprobe required for TTS video; use clips:/path for recorded WAV. [Example](skills/interactive-physics-lab/examples/electrothermal.hybrid.json) · [Instructions](skills/interactive-physics-lab/references/hybrid.md). Preview silent; measured speech lengths determine retiming. 20 isolate checks; actual Node CLI and media pipeline pending. No Remotion, neural voice, photorealistic geometry or release certification.

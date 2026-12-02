@@ -15,3 +15,6 @@ npm run still -- out/preview.png --props=../dist-visual/remotion-props.json --fr
 npm run render -- out/scientific.mp4 --props=../dist-visual/remotion-props.json --concurrency=1
 No Remotion install/build/actual render verified in current environment. Check real stills, text clipping, fonts, video frame count, frame rate, audio sync and scientific claims. FFmpeg/SVG path remains available independently. For narrated thermal example, copy ../dist-thermal/narration.wav to public/narration.wav (only if built with audio); use corresponding props. No automatic audio synthesis in visual compiler.
 For Stepik/ebooks: publish validated HTML on a static host; link to it and to rendered video, use SVG stills and data as separate resources. No automatic Stepik publication or ebook compilation.
+
+## Calibration example
+`node scripts/build-visual.mjs examples/uvvis.calibration.json dist-calibration` uses the same registered Beer-Lambert law for a fixed wavelength and concentration series; theoretical values only, no experimental fit. Compact equipment readouts support up to six outputs without rectangular overlap. 29 isolated function checks include deep structural parity and calibration tests.

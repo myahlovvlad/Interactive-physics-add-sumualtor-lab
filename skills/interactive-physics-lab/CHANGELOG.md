@@ -1,3 +1,8 @@
+# 0.5.1
+
+- Theoretical UV-Vis calibration and compact equipment readouts.
+- Six additional checks (29 visual checks total), including deep React tree parity.
+
 # 0.5.0
 
 - Typed Visual IR and shared SVG/React adapters; scientific charts, readouts, formula text, equipment and optical schematics.

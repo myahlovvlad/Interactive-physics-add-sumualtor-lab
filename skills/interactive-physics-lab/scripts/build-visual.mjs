@@ -4,14 +4,14 @@ import {createHash} from "node:crypto";
 import {spawnSync} from "node:child_process";
 import {compileHybrid} from "../runtime/hybrid.mjs";
 import {frameState} from "../runtime/compiler.mjs";
-import {uvDataset,uvVisual,compileEquipmentVisual,visualBundle,renderVisualSvg,visualHtml} from "../runtime/visual.mjs";
+import {uvDataset,uvVisual,uvCalibrationDataset,uvCalibrationVisual,compileEquipmentVisual,visualBundle,renderVisualSvg,visualHtml} from "../runtime/visual.mjs";
 const [path,dir="dist-visual",voice]=process.argv.slice(2);
 if(!path)throw Error("usage: node scripts/build-visual.mjs input.json new-dir [voice-build-dir]");
 const raw=readFileSync(path,"utf8"),p=JSON.parse(raw),read=x=>JSON.parse(readFileSync(new URL("../"+x,import.meta.url),"utf8"));
 let samples,frames,fps=24,rows,validation,sourceAudio=null;
-if(p.kind==="synthetic-beer-spectrum"){
+if(["synthetic-beer-spectrum","synthetic-beer-calibration"].includes(p.kind)){
  if(voice)throw Error("UV example has no recorded narration contract");
- rows=uvDataset(p);samples=rows.map((_,i)=>uvVisual(p,rows,i));frames=Array.from({length:192},(_,i)=>samples[Math.round(i*(samples.length-1)/191)]);
+ const calibration=p.kind==="synthetic-beer-calibration";rows=calibration?uvCalibrationDataset(p):uvDataset(p);samples=rows.map((_,i)=>calibration?uvCalibrationVisual(p,rows,i):uvVisual(p,rows,i));frames=Array.from({length:192},(_,i)=>samples[Math.round(i*(samples.length-1)/191)]);
  validation={numericPassed:true,scope:"registry calculation and input validation; synthetic data, not independently measured"};
 }else{
  const policy=read("registry/orchestration.json"),models=read("registry/models.json"),catalog=read("registry/catalog.json");let clips=null;

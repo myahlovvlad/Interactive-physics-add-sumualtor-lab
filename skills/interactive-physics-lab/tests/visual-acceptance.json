@@ -1,5 +1,5 @@
 {
-  "execution": "Actual fetched runtime plus new visual source in JavaScript isolate, ESM imports stripped. React createElement simulated by a structural function. Actual Remotion/browser render not verified.",
+  "execution": "29 function checks using fetched runtime source and proposed visual patch in JS isolate; ESM imports stripped, React createElement mocked. Actual Node ESM/browser/Remotion pending.",
   "results": [
     {
       "name": "Beer Lambert existing registry",
@@ -91,6 +91,30 @@
     },
     {
       "name": "deterministic UV data",
+      "ok": true
+    },
+    {
+      "name": "calibration zero and linear reference",
+      "ok": true
+    },
+    {
+      "name": "calibration rejects invalid path length",
+      "ok": true
+    },
+    {
+      "name": "calibration labels synthetic status",
+      "ok": true
+    },
+    {
+      "name": "calibration scene finite",
+      "ok": true
+    },
+    {
+      "name": "full React tree parity",
+      "ok": true
+    },
+    {
+      "name": "six compact readouts do not overlap",
       "ok": true
     }
   ]

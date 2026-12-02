@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "kind": "synthetic-beer-calibration",
+  "wavelength": 550,
+  "epsilon": 100,
+  "pathLength": 0.01,
+  "concentrations": [
+    0,
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1
+  ],
+  "provenance": "Synthetic ideal Beer-Lambert calibration, no measured concentrations or instrument response."
+}

@@ -1,7 +1,7 @@
 import {runBlock} from "../runtime/graph.mjs";
 import {compileHybrid} from "../runtime/hybrid.mjs";
-import {frameState} from "../runtime/compiler.mjs";
-import {uvDataset,uvVisual,visualScene,vNode,vRect,vCircle,vLabel,visualAttrs,renderVisualSvg,renderVisualReact,compileEquipmentVisual,visualBundle,visualBundleCheck,visualHtml} from "../runtime/visual.mjs";
+import {frameState,cloneIR} from "../runtime/compiler.mjs";
+import {uvDataset,uvVisual,uvCalibrationDataset,uvCalibrationVisual,visualScene,vNode,vRect,vCircle,vLabel,visualAttrs,renderVisualSvg,renderVisualReact,compileEquipmentVisual,visualBundle,visualBundleCheck,visualHtml} from "../runtime/visual.mjs";
 import {readFileSync} from "node:fs";
 const read=p=>JSON.parse(readFileSync(new URL("../"+p,import.meta.url),"utf8"));const exampleUV=read("examples/uvvis.visual.json"),exampleHybrid=read("examples/electrothermal.hybrid.json"),policy=read("registry/orchestration.json"),models=read("registry/models.json"),catalog=read("registry/catalog.json");
 function testVisual(){const result=[],t=(name,fn)=>{try{if(!fn())throw Error("assertion");result.push({name,ok:true});}catch(e){result.push({name,ok:false,error:String(e)});}},bad=fn=>{try{fn();return false;}catch{return true;}},rows=uvDataset(exampleUV),scene=uvVisual(exampleUV,rows,6),h=(tag,attrs,...children)=>({tag,attrs,children}),r=renderVisualReact(scene,h),svg=renderVisualSvg(scene),hc=compileHybrid(exampleHybrid,policy,models,catalog);
@@ -29,4 +29,13 @@ t("remote audio rejected",()=>bad(()=>visualBundle("test",[scene,scene],24,"http
 t("offline HTML shares SVG",()=>visualHtml("UV",[scene,scene]).includes("aria-live")&&visualHtml("UV",[scene,scene]).includes("\\u003csvg"));
 t("deterministic UV data",()=>JSON.stringify(rows)===JSON.stringify(uvDataset(exampleUV)));
 return result;}
-const result=testVisual();for(const r of result)console.log(r.ok?"PASS "+r.name:"FAIL "+r.name+" "+r.error);console.log(result.filter(r=>r.ok).length+"/"+result.length);if(result.some(r=>!r.ok))process.exitCode=1;
+const calibration=read("examples/uvvis.calibration.json");
+function extraTests(){const result=[],t=(name,fn)=>{try{if(!fn())throw Error("assertion");result.push({name,ok:true});}catch(e){result.push({name,ok:false,error:String(e)});}};const bad=fn=>{try{fn();return false;}catch{return true;}},rows=uvCalibrationDataset(calibration),scene=uvCalibrationVisual(calibration,rows,3);
+t("calibration zero and linear reference",()=>rows[0].absorbance===0&&Math.abs(rows[3].absorbance-.6)<1e-12&&Math.abs(rows.at(-1).absorbance-1)<1e-12);
+t("calibration rejects invalid path length",()=>bad(()=>uvCalibrationDataset({...calibration,pathLength:0})));
+t("calibration labels synthetic status",()=>renderVisualSvg(scene).includes("Данные не измерены."));
+t("calibration scene finite",()=>rows.every((_,i)=>!/NaN|Infinity/.test(renderVisualSvg(uvCalibrationVisual(calibration,rows,i)))));
+t("full React tree parity",()=>{const h=(tag,attrs,...children)=>({tag,attrs,children});const r=renderVisualReact(scene,h);const walk=(a,b)=>a.tag===b.tag&&Object.entries(visualAttrs(a.attrs,true)).every(([k,v])=>b.attrs[k]===v)&&Object.keys(b.attrs).filter(k=>k!=="key").length===Object.keys(a.attrs).length&&a.children.length===b.children.length&&a.children.every((c,i)=>typeof c==="string"?c===b.children[i]:walk(c,b.children[i]));return scene.nodes.every((n,i)=>walk(n,r.children[i+1]));});
+t("six compact readouts do not overlap",()=>{const h=compileHybrid(exampleHybrid,policy,models,catalog),p=cloneIR(h.spec);p.ui.readouts=Array.from({length:6},(_,i)=>({...p.ui.readouts[i%2]}));const s=compileEquipmentVisual(p,h.compiled,{index:4});const rects=s.nodes.filter(n=>n.tag==="g"&&n.children[0]?.tag==="rect"&&n.children[0].attrs.height===52).map(n=>n.children[0].attrs);return rects.length===6&&rects.every((a,i)=>a.y+a.height<=650&&rects.slice(i+1).every(b=>a.x+a.width<=b.x||b.x+b.width<=a.x||a.y+a.height<=b.y||b.y+b.height<=a.y));});
+return result;}
+const result=[...testVisual(),...extraTests()];for(const r of result)console.log(r.ok?"PASS "+r.name:"FAIL "+r.name+" "+r.error);console.log(result.filter(r=>r.ok).length+"/"+result.length);if(result.some(r=>!r.ok))process.exitCode=1;

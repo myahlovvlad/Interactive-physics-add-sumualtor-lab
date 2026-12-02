@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "id": "heater",
+      "model": "electrical.resistor@1",
+      "inputs": {
+        "U": {
+          "value": 12,
+          "unit": "V"
+        },
+        "R": {
+          "value": 6,
+          "unit": "ohm"
+        }
+      }
+    },
+    {
+      "id": "tank",
+      "model": "thermal.lumped@1",
+      "inputs": {
+        "T": {
+          "value": 293.15,
+          "unit": "K"
+        },
+        "Ta": {
+          "value": 293.15,
+          "unit": "K"
+        },
+        "P": {
+          "from": [
+            "heater",
+            "P"
+          ]
+        },
+        "C": {
+          "value": 418,
+          "unit": "J/K"
+        },
+        "G": {
+          "value": 1,
+          "unit": "W/K"
+        },
+        "dt": {
+          "value": 60,
+          "unit": "s"
+        }
+      }
+    }
+  ]
+}

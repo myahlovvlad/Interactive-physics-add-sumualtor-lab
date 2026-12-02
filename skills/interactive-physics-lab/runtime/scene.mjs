@@ -1,0 +1,11 @@
+import { requireFinite, positive } from "./numeric.mjs";
+import { topo } from "./graph.mjs";
+export function project(point,yaw,pitch){if(!Array.isArray(point)||point.length!==3)throw Error("point");point.forEach(x=>requireFinite(x));requireFinite(yaw);requireFinite(pitch);const [x,y,z]=point,a=yaw*Math.PI/180,b=pitch*Math.PI/180;return [x*Math.cos(a)-y*Math.sin(a),(x*Math.sin(a)+y*Math.cos(a))*Math.sin(b)-z*Math.cos(b), (x*Math.sin(a)+y*Math.cos(a))*Math.cos(b)+z*Math.sin(b)];}
+
+export function boxMesh(origin,size){if(origin.length!==3||size.length!==3)throw Error("box shape");origin.forEach(x=>requireFinite(x));size.forEach(x=>positive(x,"size"));const [x,y,z]=origin,[a,b,c]=size;return {vertices:[[x,y,z],[x+a,y,z],[x+a,y+b,z],[x,y+b,z],[x,y,z+c],[x+a,y,z+c],[x+a,y+b,z+c],[x,y+b,z+c]],faces:[[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]};}
+
+export function overlap(a,b){return a.origin.every((x,i)=>Math.min(x+a.size[i],b.origin[i]+b.size[i])-Math.max(x,b.origin[i])>1e-9);}
+
+export function validateScene(s){if(s.version!==1||!Array.isArray(s.parts)||s.parts.length>256)throw Error("scene contract");const ids=s.parts.map(p=>p.id),by=new Map(s.parts.map(p=>[p.id,p]));for(const p of s.parts){if(typeof p.id!=="string"||!/^[A-Za-z][A-Za-z0-9_-]*$/.test(p.id))throw Error("part id");boxMesh(p.origin,p.size);if(p.parent!==null&&!by.has(p.parent))throw Error("unknown parent");if(!/^#[a-fA-F0-9]{6}$/.test(p.color))throw Error("color");}if(s.parts.filter(p=>p.parent===null).length!==1)throw Error("exactly one root");topo(ids,s.parts.filter(p=>p.parent!==null).map(p=>[p.parent,p.id]));const warnings=[];for(let i=0;i<s.parts.length;i++)for(let j=i+1;j<s.parts.length;j++)if(overlap(s.parts[i],s.parts[j]))warnings.push("AABB overlap: "+ids[i]+" / "+ids[j]);return warnings;}
+
+export function renderScene(s,yaw=45,pitch=30,xray=false){const warnings=validateScene(s),faces=[];for(const p of s.parts){const mesh=boxMesh(p.origin,p.size),v=mesh.vertices.map(a=>project(a,yaw,pitch));for(const f of mesh.faces){const pts=f.map(i=>v[i]),area=pts.reduce((sum,a,i)=>{const b=pts[(i+1)%pts.length];return sum+a[0]*b[1]-b[0]*a[1];},0);if(area<=1e-9)continue;faces.push({id:p.id,d:pts.reduce((q,a)=>q+a[2],0)/pts.length,pts,color:p.color,opacity:xray&&p.shell?0.25:1});}}faces.sort((a,b)=>a.d-b.d||a.id.localeCompare(b.id));return {warnings,faces};}

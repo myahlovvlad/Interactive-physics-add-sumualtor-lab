@@ -1,0 +1,121 @@
+{
+  "execution": "Same function definitions executed in isolated JavaScript engine before serializing modules; Node module import and browser acceptance pending",
+  "results": [
+    {
+      "name": "RK4 convergence",
+      "ok": true
+    },
+    {
+      "name": "RK4 rejects malformed RHS",
+      "ok": true
+    },
+    {
+      "name": "heat no loss",
+      "ok": true
+    },
+    {
+      "name": "heat equilibrium",
+      "ok": true
+    },
+    {
+      "name": "heat cooling",
+      "ok": true
+    },
+    {
+      "name": "CSTR equilibrium",
+      "ok": true
+    },
+    {
+      "name": "batch exponential",
+      "ok": true
+    },
+    {
+      "name": "gear opposite direction",
+      "ok": true
+    },
+    {
+      "name": "gear invalid teeth",
+      "ok": true
+    },
+    {
+      "name": "resistor power",
+      "ok": true
+    },
+    {
+      "name": "beer law",
+      "ok": true
+    },
+    {
+      "name": "zero flow",
+      "ok": true
+    },
+    {
+      "name": "transfer mass and capacity",
+      "ok": true
+    },
+    {
+      "name": "transfer invalid",
+      "ok": true
+    },
+    {
+      "name": "diffusion conservation",
+      "ok": true
+    },
+    {
+      "name": "diffusion stability guard",
+      "ok": true
+    },
+    {
+      "name": "decay fit analytic",
+      "ok": true
+    },
+    {
+      "name": "decay rejects extrapolation",
+      "ok": true
+    },
+    {
+      "name": "holdout rejects poor fit",
+      "ok": true
+    },
+    {
+      "name": "graph cycle rejected",
+      "ok": true
+    },
+    {
+      "name": "unit mismatch rejected",
+      "ok": true
+    },
+    {
+      "name": "electrothermal graph",
+      "ok": true
+    },
+    {
+      "name": "graph replay",
+      "ok": true
+    },
+    {
+      "name": "unknown model rejected",
+      "ok": true
+    },
+    {
+      "name": "scene rotations finite",
+      "ok": true
+    },
+    {
+      "name": "scene rejects missing parent",
+      "ok": true
+    },
+    {
+      "name": "scene overlap warning",
+      "ok": true
+    },
+    {
+      "name": "learning wrong answer does not advance",
+      "ok": true
+    },
+    {
+      "name": "learning independent distinct evidence",
+      "ok": true
+    }
+  ]
+}

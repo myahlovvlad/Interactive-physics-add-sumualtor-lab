@@ -1,0 +1,5 @@
+# Educational and experimental layer
+
+Use orientation (goal, observable, model and conditions), guided material action, causal explanation, independent prediction, transfer. Inspired by Galperin and Vygotsky; software progression is not evidence of internalization. learningStep accepts externally assessed evidence: taskId, correct, hints. Independent phase requires two distinct successful unassisted tasks. It cannot score free-form answers or infer mental state. Retain optional hints and retry, support keyboard, visible focus, text alternatives, reduced motion and persistent help; never hide essential controls. No audio recording or inferred gaze by default.
+
+Experiment contract: question, hypothesis before run, independent/dependent/control variables, model version, initial conditions, dt, measurement units, replicate protocol, results, uncertainty and comparison. Render numerical data, not fabricated observations. Assessment requires validated answer keys and rubrics. No forced gamification or biometric monitoring. Plan disassembly, nested scales and contextual narrative as independent lesson modules.

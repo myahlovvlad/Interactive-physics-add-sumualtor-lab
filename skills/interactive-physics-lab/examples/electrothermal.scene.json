@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "parts": [
+    {
+      "id": "base",
+      "parent": null,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        8,
+        4,
+        0.25
+      ],
+      "color": "#b6aa91"
+    },
+    {
+      "id": "heater",
+      "parent": "base",
+      "origin": [
+        0.5,
+        1,
+        0.25
+      ],
+      "size": [
+        2,
+        2,
+        1
+      ],
+      "color": "#d9a25b"
+    },
+    {
+      "id": "tank",
+      "parent": "base",
+      "origin": [
+        4,
+        1,
+        0.25
+      ],
+      "size": [
+        3,
+        2,
+        3
+      ],
+      "color": "#77b6c4",
+      "shell": true
+    }
+  ]
+}

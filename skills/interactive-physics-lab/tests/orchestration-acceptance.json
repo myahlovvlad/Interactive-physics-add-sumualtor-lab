@@ -1,0 +1,69 @@
+{
+  "execution": "JavaScript isolate using fetched resolve.mjs source and proposed orchestration function definitions; ESM/CLI end-to-end not verified",
+  "results": [
+    {
+      "name": "partial context missing fields",
+      "ok": true
+    },
+    {
+      "name": "no free text classification claim",
+      "ok": true
+    },
+    {
+      "name": "hybrid union",
+      "ok": true
+    },
+    {
+      "name": "hybrid no self recursion",
+      "ok": true
+    },
+    {
+      "name": "model and dependency resolution",
+      "ok": true
+    },
+    {
+      "name": "unavailable capability blocks",
+      "ok": true
+    },
+    {
+      "name": "design only digital twin blocks",
+      "ok": true
+    },
+    {
+      "name": "one unresolved question with previews",
+      "ok": true
+    },
+    {
+      "name": "no unconfirmed decision",
+      "ok": true
+    },
+    {
+      "name": "record and skip resolved question",
+      "ok": true
+    },
+    {
+      "name": "wrong question rejected",
+      "ok": true
+    },
+    {
+      "name": "no advancing incomplete spec",
+      "ok": true
+    },
+    {
+      "name": "ready spec still requires approval",
+      "ok": true
+    },
+    {
+      "name": "approved transition and immutable evidence",
+      "ok": true
+    },
+    {
+      "name": "auto reports missing without interrogation",
+      "ok": true
+    },
+    {
+      "name": "deterministic plan",
+      "ok": true
+    }
+  ]
+}

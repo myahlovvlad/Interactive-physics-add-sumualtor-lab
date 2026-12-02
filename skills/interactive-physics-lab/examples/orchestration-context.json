@@ -1,0 +1,15 @@
+{
+  "mode": "LAB",
+  "interaction": "grill-me",
+  "values": {
+    "goal": "Study how electrical power changes liquid temperature",
+    "object": "Ideal resistor and lumped thermal mass"
+  },
+  "capabilities": [
+    "temperature",
+    "resistor-current-power"
+  ],
+  "assumptions": [
+    "Ideal constant resistance; no phase changes. Must verify domain."
+  ]
+}

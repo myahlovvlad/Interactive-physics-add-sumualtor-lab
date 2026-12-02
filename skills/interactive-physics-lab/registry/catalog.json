@@ -66,6 +66,18 @@
         "references/extensions.md"
       ],
       "libraries": []
+    },
+    "orchestration": {
+      "status": "partial",
+      "references": [
+        "references/orchestration.md",
+        "references/grill-me.md"
+      ],
+      "libraries": [
+        "runtime/orchestration.mjs",
+        "runtime/resolve.mjs"
+      ],
+      "registry": "registry/orchestration.json"
     }
   }
 }

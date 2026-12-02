@@ -1,0 +1,24 @@
+import {analyzeContext,createSession,selectModels,nextQuestion,recordDecision,planSession,advanceSession} from "../runtime/orchestration.mjs";
+import {readFileSync} from "node:fs";
+const load=p=>JSON.parse(readFileSync(new URL("../"+p,import.meta.url),"utf8"));
+const policy=load("registry/orchestration.json"),models=load("registry/models.json"),catalog=load("registry/catalog.json");
+function tests(){const rows=[];const t=(name,fn)=>{try{if(!fn())throw Error("assertion");rows.push({name,ok:true});}catch(e){rows.push({name,ok:false,error:String(e)});}};const reject=f=>{try{f();return false;}catch{return true;}};const input={mode:"SIMULATION",interaction:"grill-me",values:{goal:"Temperature versus time",object:"Ideal resistor and lumped heat capacity"},capabilities:["temperature","resistor-current-power"]};const s=createSession(input,policy);
+t("partial context missing fields",()=>s.context.missing.join(",")==="observables,conditions,accuracy,output");
+t("no free text classification claim",()=>reject(()=>analyzeContext({mode:"unknown"},policy)));
+t("hybrid union",()=>analyzeContext({mode:"HYBRID",submodes:["LAB","SCIML"]},policy).required.includes("sources"));
+t("hybrid no self recursion",()=>reject(()=>analyzeContext({mode:"HYBRID",submodes:["HYBRID"]},policy)));
+t("model and dependency resolution",()=>{const p=planSession(s,policy,models,catalog);return p.selection.candidates.length===2&&p.selection.load.libraries.includes("runtime/models.mjs");});
+t("unavailable capability blocks",()=>planSession(createSession({...input,capabilities:["CFD-3D"]},policy),policy,models,catalog).blockers.includes("unmatched:CFD-3D"));
+t("design only digital twin blocks",()=>planSession(createSession({mode:"DIGITAL_TWIN"},policy),policy,models,catalog).blockers.includes("unimplemented:DIGITAL_TWIN"));
+t("one unresolved question with previews",()=>{const q=nextQuestion(s.context,policy);return q.field==="observables"&&q.options.every(o=>o.preview);});
+t("no unconfirmed decision",()=>reject(()=>recordDecision(s,{questionId:"GM-OBSERVABLES",option:"B",detail:"T in K",confirmed:false},policy)));
+t("record and skip resolved question",()=>{const n=recordDecision(s,{questionId:"GM-OBSERVABLES",option:"B",detail:"T(t) in K",confirmed:true},policy);return n.decisions.length===1&&s.decisions.length===0&&nextQuestion(n.context,policy).field==="conditions";});
+t("wrong question rejected",()=>reject(()=>recordDecision(s,{questionId:"GM-GOAL",option:"A",detail:"x",confirmed:true},policy)));
+t("no advancing incomplete spec",()=>reject(()=>advanceSession(s,{stage:"requirements",approved:true,artifact:"spec.json",note:"reviewed"},policy,models,catalog)));
+const full=createSession({...input,values:{...input.values,observables:"T(t) K",conditions:"293.15 K initial; 24 W",accuracy:"absolute difference <= 0.01 K vs analytic",output:"offline HTML"}},policy);
+t("ready spec still requires approval",()=>reject(()=>advanceSession(full,{stage:"requirements",approved:false,artifact:"spec.json",note:"reviewed"},policy,models,catalog)));
+t("approved transition and immutable evidence",()=>{const n=advanceSession(full,{stage:"requirements",approved:true,artifact:"spec.json",note:"reviewed"},policy,models,catalog);return n.stage==="model"&&n.evidence.length===1&&full.evidence.length===0;});
+t("auto reports missing without interrogation",()=>planSession(createSession({...input,interaction:"auto"},policy),policy,models,catalog).question===null);
+t("deterministic plan",()=>JSON.stringify(planSession(s,policy,models,catalog))===JSON.stringify(planSession(s,policy,models,catalog)));
+return rows;}
+const rows=tests();for(const r of rows)console.log(r.ok?"PASS "+r.name:"FAIL "+r.name+" "+r.error);if(rows.some(r=>!r.ok))process.exitCode=1;console.log(rows.filter(r=>r.ok).length+"/"+rows.length);

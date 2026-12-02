@@ -27,3 +27,7 @@ node scripts/build-demo.mjs electrothermal.html
 
 ## Приёмка и ограничения
 40 проверок функций в JS-изоляте: 29 основных и 11 дополнительных. Основные повторно проверены из опубликованного исходника после снятия ESM-деклараций. Полноценный запуск Node ESM и браузерная визуальная приёмка пока не подтверждены. HTML собран из исходника и проверен на синтетическом DOM; это не реальный браузер. Не реализованы полноценный CAD/CAE, обучение нейросетевых PINN, точная обработка перекрытий, исходный Colorfigures runtime, живой цифровой двойник; проектные контракты приведены отдельно.
+
+## 0.2 — Intelligent orchestration
+
+From the skill directory run `node scripts/plan.mjs init examples/orchestration-context.json` to inspect a structured context, model candidates, missing requirements and next Grill Me question. Run `node tests/orchestration.mjs` for the 16 new checks. See [orchestration](skills/interactive-physics-lab/references/orchestration.md) and [Grill Me](skills/interactive-physics-lab/references/grill-me.md). Deterministic planning and approval gates, not autonomous agent execution. See the module status and limitations; no new physical solvers in this update.

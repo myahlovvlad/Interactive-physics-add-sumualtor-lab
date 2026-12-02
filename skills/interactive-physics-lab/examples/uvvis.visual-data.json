@@ -1,0 +1,67 @@
+[
+  {
+    "wavelength": 400,
+    "epsilon": 5,
+    "absorbance": 0.05
+  },
+  {
+    "wavelength": 425,
+    "epsilon": 8,
+    "absorbance": 0.08
+  },
+  {
+    "wavelength": 450,
+    "epsilon": 15,
+    "absorbance": 0.15
+  },
+  {
+    "wavelength": 475,
+    "epsilon": 35,
+    "absorbance": 0.35000000000000003
+  },
+  {
+    "wavelength": 500,
+    "epsilon": 65,
+    "absorbance": 0.65
+  },
+  {
+    "wavelength": 525,
+    "epsilon": 90,
+    "absorbance": 0.9
+  },
+  {
+    "wavelength": 550,
+    "epsilon": 100,
+    "absorbance": 1
+  },
+  {
+    "wavelength": 575,
+    "epsilon": 82,
+    "absorbance": 0.8200000000000001
+  },
+  {
+    "wavelength": 600,
+    "epsilon": 52,
+    "absorbance": 0.52
+  },
+  {
+    "wavelength": 625,
+    "epsilon": 25,
+    "absorbance": 0.25
+  },
+  {
+    "wavelength": 650,
+    "epsilon": 12,
+    "absorbance": 0.12
+  },
+  {
+    "wavelength": 675,
+    "epsilon": 7,
+    "absorbance": 0.07
+  },
+  {
+    "wavelength": 700,
+    "epsilon": 4,
+    "absorbance": 0.04
+  }
+]

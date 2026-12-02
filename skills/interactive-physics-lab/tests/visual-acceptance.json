@@ -1,0 +1,97 @@
+{
+  "execution": "Actual fetched runtime plus new visual source in JavaScript isolate, ESM imports stripped. React createElement simulated by a structural function. Actual Remotion/browser render not verified.",
+  "results": [
+    {
+      "name": "Beer Lambert existing registry",
+      "ok": true
+    },
+    {
+      "name": "zero concentration",
+      "ok": true
+    },
+    {
+      "name": "negative concentration rejected",
+      "ok": true
+    },
+    {
+      "name": "wavelength order rejected",
+      "ok": true
+    },
+    {
+      "name": "synthetic provenance visible",
+      "ok": true
+    },
+    {
+      "name": "react tree root",
+      "ok": true
+    },
+    {
+      "name": "backend geometry parity",
+      "ok": true
+    },
+    {
+      "name": "react attr mapping",
+      "ok": true
+    },
+    {
+      "name": "unsafe node rejected",
+      "ok": true
+    },
+    {
+      "name": "unsafe attr rejected",
+      "ok": true
+    },
+    {
+      "name": "unsafe paint rejected",
+      "ok": true
+    },
+    {
+      "name": "text escaping",
+      "ok": true
+    },
+    {
+      "name": "nonfinite rejected",
+      "ok": true
+    },
+    {
+      "name": "all UV samples",
+      "ok": true
+    },
+    {
+      "name": "constant curve finite",
+      "ok": true
+    },
+    {
+      "name": "equipment uses original compiled dataset",
+      "ok": true
+    },
+    {
+      "name": "existing hybrid physics unchanged",
+      "ok": true
+    },
+    {
+      "name": "numeric failure gate",
+      "ok": true
+    },
+    {
+      "name": "192 camera frames deterministic",
+      "ok": true
+    },
+    {
+      "name": "bundle validates timing",
+      "ok": true
+    },
+    {
+      "name": "remote audio rejected",
+      "ok": true
+    },
+    {
+      "name": "offline HTML shares SVG",
+      "ok": true
+    },
+    {
+      "name": "deterministic UV data",
+      "ok": true
+    }
+  ]
+}

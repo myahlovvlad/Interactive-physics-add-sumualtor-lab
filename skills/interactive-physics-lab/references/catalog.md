@@ -18,3 +18,5 @@ For planning and interviews: `node scripts/resolve.mjs orchestration`; use regis
 Full product: `node scripts/resolve.mjs compiler`; video: `node scripts/resolve.mjs video`.
 
 Hybrid cinematic narrated product: `node scripts/resolve.mjs hybrid`. Read hybrid.md. Reuses compiler, video and physical libraries.
+
+Scientific graphics and Remotion: `node scripts/resolve.mjs scientific-visual`. Read scientific-visual.md; standalone SVG needs no npm dependencies.

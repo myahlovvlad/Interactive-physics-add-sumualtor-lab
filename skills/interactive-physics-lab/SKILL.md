@@ -16,6 +16,9 @@ For full products read [compiler](references/compiler.md); use `examples/electro
 ## Hybrid cinematic narration profile
 For hybrid + cinematic + analytical + narration + grill, read [hybrid](references/hybrid.md) and resolve `hybrid`. Use `examples/electrothermal.hybrid.json` as the contract. Preserve selected profile, interview only unresolved requirements. Run `node scripts/compile-hybrid.mjs project.json new-dir preview|tts|clips:/path` and `node scripts/render-hybrid.mjs new-dir` only after measured audio. Do not claim baseline TTS is studio quality. Run `node tests/hybrid.mjs`.
 
+## Scientific Visual Library
+For reusable scientific graphics and Remotion output, resolve `scientific-visual` and read [scientific visual](references/scientific-visual.md). Use typed Visual IR and shared adapters, not duplicated physics formulas or raw SVG. Reuse chart, readout, equation, equipment and optical primitives. Run `node tests/visual.mjs` and `node scripts/build-visual.mjs examples/uvvis.visual.json dist-visual`. For full hybrid products use original hybrid project and optional measured audio build. Remotion is optional; verify actual installation, still and render before claiming success. Do not infer real spectra from synthetic coefficients.
+
 ## Route
 1. Read [catalog](references/catalog.md). Run `node scripts/resolve.mjs physics composition` (replace arguments with needed modules) to get exact references and libraries, including dependencies. Define phenomenon, learning objective, observable, units, input ranges, fidelity and acceptance tolerances.
 2. For calculations, inspect [registry](registry/models.json) and the corresponding section of [physics](references/physics.md). Reuse versioned runtime blocks. Never duplicate formulas in rendering code.

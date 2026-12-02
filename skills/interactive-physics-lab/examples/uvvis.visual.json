@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "kind": "synthetic-beer-spectrum",
+  "wavelengths": [
+    400,
+    425,
+    450,
+    475,
+    500,
+    525,
+    550,
+    575,
+    600,
+    625,
+    650,
+    675,
+    700
+  ],
+  "epsilon": [
+    5,
+    8,
+    15,
+    35,
+    65,
+    90,
+    100,
+    82,
+    52,
+    25,
+    12,
+    7,
+    4
+  ],
+  "concentration": 1,
+  "pathLength": 0.01,
+  "provenance": "Author-defined synthetic molar absorptivity values in m2/mol; not experimental data."
+}

@@ -51,3 +51,15 @@ node scripts/compile-hybrid.mjs examples/electrothermal.hybrid.json dist-voice t
 node scripts/render-hybrid.mjs dist-voice
 ```
 Run from skill directory with fresh dirs. espeak-ng/espeak, FFmpeg and ffprobe required for TTS video; use clips:/path for recorded WAV. [Example](skills/interactive-physics-lab/examples/electrothermal.hybrid.json) · [Instructions](skills/interactive-physics-lab/references/hybrid.md). Preview silent; measured speech lengths determine retiming. 20 isolate checks; actual Node CLI and media pipeline pending. No Remotion, neural voice, photorealistic geometry or release certification.
+
+## 0.5 — Scientific Visual Library + Remotion
+
+```bash
+node tests/visual.mjs
+node scripts/build-visual.mjs examples/uvvis.visual.json dist-visual
+cd remotion
+npm install
+npm run still -- out/preview.png --props=../dist-visual/remotion-props.json --frame=96
+npm run render -- out/scientific.mp4 --props=../dist-visual/remotion-props.json --concurrency=1
+```
+Run from skill directory. [Visual documentation](skills/interactive-physics-lab/references/scientific-visual.md) · [UV example](skills/interactive-physics-lab/examples/uvvis.visual-preview.html). SVG/HTML uses no npm dependency. Optional Remotion uses the same validated scene tree; inspect licensing at https://www.remotion.dev/license. Synthetic UV data are educational, not measured. 23 isolate tests; no actual Remotion render or real browser acceptance confirmed.

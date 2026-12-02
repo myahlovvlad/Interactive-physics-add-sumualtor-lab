@@ -1,3 +1,9 @@
+# 0.5.0
+
+- Typed Visual IR and shared SVG/React adapters; scientific charts, readouts, formula text, equipment and optical schematics.
+- UV-Vis synthetic Beer-Lambert example, existing hybrid model adapter, standalone interactive preview and Remotion composition/package with optional measured narration.
+- 23 isolate checks, structural React adapter check; actual Node ESM/Remotion/browser and audio integration pending.
+
 # 0.4.0
 
 - Hybrid cinematic analytical narration / Grill Me profile.

@@ -1,0 +1,777 @@
+{
+  "version": 1,
+  "width": 1280,
+  "height": 720,
+  "title": "UV-Vis: от света к спектру",
+  "nodes": [
+    {
+      "tag": "rect",
+      "attrs": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 720,
+        "fill": "#0b1b26",
+        "stroke": "none",
+        "rx": 0
+      },
+      "children": []
+    },
+    {
+      "tag": "rect",
+      "attrs": {
+        "x": 34,
+        "y": 32,
+        "width": 6,
+        "height": 60,
+        "fill": "#f3c273",
+        "stroke": "none",
+        "rx": 0
+      },
+      "children": []
+    },
+    {
+      "tag": "text",
+      "attrs": {
+        "x": 58,
+        "y": 62,
+        "font-size": 32,
+        "fill": "#e6eff2",
+        "text-anchor": "start",
+        "font-family": "DejaVu Sans, sans-serif"
+      },
+      "children": [
+        "UV-Vis: от света к спектру"
+      ]
+    },
+    {
+      "tag": "text",
+      "attrs": {
+        "x": 58,
+        "y": 91,
+        "font-size": 18,
+        "fill": "#b7d8d9",
+        "text-anchor": "start",
+        "font-family": "DejaVu Sans, sans-serif"
+      },
+      "children": [
+        "Синтетические коэффициенты поглощения. Не спектр реального вещества."
+      ]
+    },
+    {
+      "tag": "rect",
+      "attrs": {
+        "x": 32,
+        "y": 120,
+        "width": 530,
+        "height": 530,
+        "fill": "#10262e",
+        "stroke": "#31535c",
+        "rx": 14
+      },
+      "children": []
+    },
+    {
+      "tag": "rect",
+      "attrs": {
+        "x": 578,
+        "y": 120,
+        "width": 670,
+        "height": 530,
+        "fill": "#10262e",
+        "stroke": "#31535c",
+        "rx": 14
+      },
+      "children": []
+    },
+    {
+      "tag": "g",
+      "attrs": {},
+      "children": [
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 60,
+            "y": 170,
+            "font-size": 21,
+            "fill": "#e6eff2",
+            "text-anchor": "start",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "Оптическая схема (условная)"
+          ]
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 65,
+            "y": 235,
+            "width": 72,
+            "height": 82,
+            "fill": "#17343e",
+            "stroke": "#7ca6af",
+            "rx": 8
+          },
+          "children": []
+        },
+        {
+          "tag": "circle",
+          "attrs": {
+            "cx": 101,
+            "cy": 276,
+            "r": 19,
+            "fill": "#f3c273",
+            "stroke": "none"
+          },
+          "children": []
+        },
+        {
+          "tag": "line",
+          "attrs": {
+            "x1": 137,
+            "y1": 276,
+            "x2": 195,
+            "y2": 276,
+            "stroke": "#e6eff2",
+            "stroke-width": 4
+          },
+          "children": []
+        },
+        {
+          "tag": "polygon",
+          "attrs": {
+            "points": [
+              [
+                195,
+                245
+              ],
+              [
+                255,
+                276
+              ],
+              [
+                195,
+                307
+              ]
+            ],
+            "stroke": "#8db6c0",
+            "stroke-width": 2,
+            "fill": "#1f4852",
+            "opacity": 1,
+            "stroke-linejoin": "round"
+          },
+          "children": []
+        },
+        {
+          "tag": "line",
+          "attrs": {
+            "x1": 255,
+            "y1": 276,
+            "x2": 332,
+            "y2": 276,
+            "stroke": "#69d6a3",
+            "stroke-width": 4
+          },
+          "children": []
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 332,
+            "y": 230,
+            "width": 47,
+            "height": 92,
+            "fill": "#245b64",
+            "stroke": "#8db6c0",
+            "rx": 3
+          },
+          "children": []
+        },
+        {
+          "tag": "line",
+          "attrs": {
+            "x1": 379,
+            "y1": 276,
+            "x2": 450,
+            "y2": 276,
+            "stroke": "#69d6a3",
+            "stroke-width": 4
+          },
+          "children": []
+        },
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 450,
+            "y": 240,
+            "width": 62,
+            "height": 72,
+            "fill": "#17343e",
+            "stroke": "#7ca6af",
+            "rx": 6
+          },
+          "children": []
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 101,
+            "y": 352,
+            "font-size": 15,
+            "fill": "#b7d8d9",
+            "text-anchor": "middle",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "Источник"
+          ]
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 225,
+            "y": 352,
+            "font-size": 15,
+            "fill": "#b7d8d9",
+            "text-anchor": "middle",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "Селектор λ"
+          ]
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 355,
+            "y": 352,
+            "font-size": 15,
+            "fill": "#b7d8d9",
+            "text-anchor": "middle",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "Кювета"
+          ]
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 481,
+            "y": 352,
+            "font-size": 15,
+            "fill": "#b7d8d9",
+            "text-anchor": "middle",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "Детектор"
+          ]
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 65,
+            "y": 390,
+            "font-size": 15,
+            "fill": "#b7d8d9",
+            "text-anchor": "start",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "Цвет луча условный. Интенсивность не кодируется."
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "g",
+      "attrs": {},
+      "children": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 60,
+            "y": 430,
+            "width": 234,
+            "height": 88,
+            "fill": "#17343e",
+            "stroke": "#31535c",
+            "rx": 10
+          },
+          "children": []
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 76,
+            "y": 458,
+            "font-size": 17,
+            "fill": "#b7d8d9",
+            "text-anchor": "start",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "Длина волны"
+          ]
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 76,
+            "y": 492,
+            "font-size": 25,
+            "fill": "#f3c273",
+            "text-anchor": "start",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "550.000 nm"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "g",
+      "attrs": {},
+      "children": [
+        {
+          "tag": "rect",
+          "attrs": {
+            "x": 304,
+            "y": 430,
+            "width": 234,
+            "height": 88,
+            "fill": "#17343e",
+            "stroke": "#31535c",
+            "rx": 10
+          },
+          "children": []
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 320,
+            "y": 458,
+            "font-size": 17,
+            "fill": "#b7d8d9",
+            "text-anchor": "start",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "Поглощение"
+          ]
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 320,
+            "y": 492,
+            "font-size": 25,
+            "fill": "#f3c273",
+            "text-anchor": "start",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "1.00000 1"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "g",
+      "attrs": {},
+      "children": [
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 65,
+            "y": 568,
+            "font-size": 32,
+            "fill": "#f3c273",
+            "text-anchor": "start",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "A = ε · c · l"
+          ]
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 65,
+            "y": 600,
+            "font-size": 17,
+            "fill": "#b7d8d9",
+            "text-anchor": "start",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "Закон Бугера — Ламберта — Бера"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "g",
+      "attrs": {},
+      "children": [
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 680,
+            "y": 185,
+            "font-size": 23,
+            "fill": "#e6eff2",
+            "text-anchor": "start",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "Поглощение [1]"
+          ]
+        },
+        {
+          "tag": "line",
+          "attrs": {
+            "x1": 680,
+            "y1": 220,
+            "x2": 680,
+            "y2": 495,
+            "stroke": "#94aeb7",
+            "stroke-width": 1
+          },
+          "children": []
+        },
+        {
+          "tag": "line",
+          "attrs": {
+            "x1": 680,
+            "y1": 495,
+            "x2": 1190,
+            "y2": 495,
+            "stroke": "#94aeb7",
+            "stroke-width": 1
+          },
+          "children": []
+        },
+        {
+          "tag": "line",
+          "attrs": {
+            "x1": 680,
+            "y1": 220,
+            "x2": 1190,
+            "y2": 220,
+            "stroke": "#31515a",
+            "stroke-width": 1
+          },
+          "children": []
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 670,
+            "y": 225,
+            "font-size": 15,
+            "fill": "#b7d8d9",
+            "text-anchor": "end",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "1.000"
+          ]
+        },
+        {
+          "tag": "line",
+          "attrs": {
+            "x1": 680,
+            "y1": 288.75,
+            "x2": 1190,
+            "y2": 288.75,
+            "stroke": "#31515a",
+            "stroke-width": 1
+          },
+          "children": []
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 670,
+            "y": 293.75,
+            "font-size": 15,
+            "fill": "#b7d8d9",
+            "text-anchor": "end",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "0.7600"
+          ]
+        },
+        {
+          "tag": "line",
+          "attrs": {
+            "x1": 680,
+            "y1": 357.5,
+            "x2": 1190,
+            "y2": 357.5,
+            "stroke": "#31515a",
+            "stroke-width": 1
+          },
+          "children": []
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 670,
+            "y": 362.5,
+            "font-size": 15,
+            "fill": "#b7d8d9",
+            "text-anchor": "end",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "0.5200"
+          ]
+        },
+        {
+          "tag": "line",
+          "attrs": {
+            "x1": 680,
+            "y1": 426.25,
+            "x2": 1190,
+            "y2": 426.25,
+            "stroke": "#31515a",
+            "stroke-width": 1
+          },
+          "children": []
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 670,
+            "y": 431.25,
+            "font-size": 15,
+            "fill": "#b7d8d9",
+            "text-anchor": "end",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "0.2800"
+          ]
+        },
+        {
+          "tag": "line",
+          "attrs": {
+            "x1": 680,
+            "y1": 495,
+            "x2": 1190,
+            "y2": 495,
+            "stroke": "#31515a",
+            "stroke-width": 1
+          },
+          "children": []
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 670,
+            "y": 500,
+            "font-size": 15,
+            "fill": "#b7d8d9",
+            "text-anchor": "end",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "0.04000"
+          ]
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 680,
+            "y": 520,
+            "font-size": 14,
+            "fill": "#b7d8d9",
+            "text-anchor": "middle",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "400.0"
+          ]
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 807.5,
+            "y": 520,
+            "font-size": 14,
+            "fill": "#b7d8d9",
+            "text-anchor": "middle",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "475.0"
+          ]
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 935,
+            "y": 520,
+            "font-size": 14,
+            "fill": "#b7d8d9",
+            "text-anchor": "middle",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "550.0"
+          ]
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 1062.5,
+            "y": 520,
+            "font-size": 14,
+            "fill": "#b7d8d9",
+            "text-anchor": "middle",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "625.0"
+          ]
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 1190,
+            "y": 520,
+            "font-size": 14,
+            "fill": "#b7d8d9",
+            "text-anchor": "middle",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "700.0"
+          ]
+        },
+        {
+          "tag": "polyline",
+          "attrs": {
+            "points": [
+              [
+                680,
+                492.1354166666667
+              ],
+              [
+                722.5,
+                483.5416666666667
+              ],
+              [
+                765,
+                463.48958333333337
+              ],
+              [
+                807.5,
+                406.19791666666663
+              ],
+              [
+                850,
+                320.2604166666667
+              ],
+              [
+                892.5,
+                248.64583333333331
+              ],
+              [
+                935,
+                220
+              ],
+              [
+                977.5,
+                271.5625
+              ],
+              [
+                1020,
+                357.5
+              ],
+              [
+                1062.5,
+                434.84375
+              ],
+              [
+                1105,
+                472.08333333333337
+              ],
+              [
+                1147.5,
+                486.40625
+              ],
+              [
+                1190,
+                495
+              ]
+            ],
+            "stroke": "#69d6c4",
+            "stroke-width": 3,
+            "fill": "none",
+            "opacity": 1,
+            "stroke-linejoin": "round"
+          },
+          "children": []
+        },
+        {
+          "tag": "line",
+          "attrs": {
+            "x1": 935,
+            "y1": 220,
+            "x2": 935,
+            "y2": 495,
+            "stroke": "#496d77",
+            "stroke-width": 1
+          },
+          "children": []
+        },
+        {
+          "tag": "circle",
+          "attrs": {
+            "cx": 935,
+            "cy": 220,
+            "r": 7,
+            "fill": "#f3c273",
+            "stroke": "none"
+          },
+          "children": []
+        },
+        {
+          "tag": "text",
+          "attrs": {
+            "x": 935,
+            "y": 550,
+            "font-size": 18,
+            "fill": "#b7d8d9",
+            "text-anchor": "middle",
+            "font-family": "DejaVu Sans, sans-serif"
+          },
+          "children": [
+            "Длина волны [nm]"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "text",
+      "attrs": {
+        "x": 640,
+        "y": 690,
+        "font-size": 18,
+        "fill": "#f3c273",
+        "text-anchor": "middle",
+        "font-family": "DejaVu Sans, sans-serif"
+      },
+      "children": [
+        "Учебная идеализация. Нет рассеяния, паразитного света и реального спектра источника."
+      ]
+    }
+  ]
+}

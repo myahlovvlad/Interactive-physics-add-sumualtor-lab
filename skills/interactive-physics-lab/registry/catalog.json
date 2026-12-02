@@ -119,6 +119,19 @@
       "dependencies": [
         "video"
       ]
+    },
+    "scientific-visual": {
+      "status": "partial",
+      "references": [
+        "references/scientific-visual.md",
+        "references/visual-architecture.md"
+      ],
+      "libraries": [
+        "runtime/visual.mjs"
+      ],
+      "dependencies": [
+        "hybrid"
+      ]
     }
   }
 }
